@@ -96,6 +96,7 @@ function rail(root: HTMLElement, store: Store): HTMLElement {
             onclick: () => {
               scene.current = n;
               renderGuided(root, store);
+              root.querySelector<HTMLElement>(`#scene-title-${n}`)?.focus();
             },
           },
           h('span', { class: 'rail-num', 'aria-hidden': 'true' }, String(n)),
@@ -139,7 +140,7 @@ function sceneCard(root: HTMLElement, store: Store): HTMLElement {
   const card = h('section', { class: 'scene', 'data-scene': String(n), 'aria-labelledby': `scene-title-${n}` });
   card.append(
     h('p', { class: 'scene-count' }, `Step ${n} of ${SCENE_COUNT}`),
-    h('h2', { class: 'scene-title', id: `scene-title-${n}` }, TITLES[n - 1]),
+    h('h2', { class: 'scene-title', id: `scene-title-${n}`, tabindex: '-1' }, TITLES[n - 1]),
   );
   const body = h('div', { class: 'scene-body' });
   card.append(body);
@@ -171,6 +172,7 @@ function sceneCard(root: HTMLElement, store: Store): HTMLElement {
           scene.current = n + 1;
           scene.reached = Math.max(scene.reached, n + 1);
           renderGuided(root, store);
+          root.querySelector<HTMLElement>(`#scene-title-${scene.current}`)?.focus();
         }, { variant: 'primary', id: 'scene-next' }),
       ),
     );
@@ -416,6 +418,7 @@ function sceneThree(body: HTMLElement, root: HTMLElement, store: Store): void {
     if (scene.pipelineStep > 0) {
       scene.pipelineStep--;
       renderGuided(root, store);
+      root.querySelector<HTMLButtonElement>(scene.pipelineStep === 0 ? '#guided-step-next' : '#guided-step-back')?.focus();
     }
   }, { id: 'guided-step-back' });
   backBtn.disabled = step === 0;
@@ -430,6 +433,7 @@ function sceneThree(body: HTMLElement, root: HTMLElement, store: Store): void {
           scene.pipelineStep++;
           renderGuided(root, store);
           if (scene.pipelineStep >= PIPELINE_STEPS) advance(root, store, 3);
+          else root.querySelector<HTMLButtonElement>('#guided-step-next')?.focus();
           return;
         }
         advance(root, store, 3);

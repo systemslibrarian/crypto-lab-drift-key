@@ -933,6 +933,27 @@ test.describe('student review regressions', () => {
     await expect(page.locator('[data-claim="predicted-failure"]')).toHaveText('0%');
   });
 
+  test('guided keyboard steps preserve focus through redraws', async ({ page }) => {
+    await bootGuided(page);
+    await page.locator('#guided-read').click();
+    await page.locator('#scene-next').press('Enter');
+    await expect(page.locator('#scene-title-2')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#guided-hash')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-verdict="guided-hash"]')).toBeVisible();
+    await page.locator('#scene-next').press('Enter');
+    await expect(page.locator('#scene-title-3')).toBeFocused();
+    const next = page.locator('#guided-step-next');
+    const back = page.locator('#guided-step-back');
+    await next.press('Enter');
+    await expect(next).toBeFocused();
+    await expect(page.locator('[data-claim="guided-pipeline-step"]')).toContainText('1 /');
+    await back.press('Enter');
+    await expect(next).toBeFocused();
+    await expect(back).toBeDisabled();
+  });
+
   test('the guided helper step states the syndrome leakage', async ({ page }) => {
     await bootGuided(page);
     await page.locator('#guided-read').click();
