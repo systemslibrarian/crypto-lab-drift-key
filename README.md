@@ -27,6 +27,8 @@ The exact primitives on the page:
 - **HKDF-SHA-256 from WebCrypto** (RFC 5869) as the key-derivation step, pinned to all three of
   the RFC's SHA-256 test vectors through the same call path the lab derives keys with.
 - **A labelled noise model** standing in for an SRAM PUF, with its parameters on screen.
+- **A Python Challenge** that gives student code the public helper, salt and modeled cell
+  probabilities, then measures exact 32-byte key recovery through one ordinary reproduction call.
 
 **The security model, stated plainly.** For a binary linear `[n, k]` code used in the code-offset
 construction, and *any* source `W` with min-entropy `m`, the sketch leaves
@@ -125,6 +127,11 @@ different experiment without being told.
    in this restricted experiment; the two counters measure different things.
 6. **Why It Matters.** SRAM PUF device keys, biometric template protection, the honesty list, and
    the references.
+7. **Challenge.** Write `recover(oracle) -> bytes`, choose one fifteen-bit reading from the public
+   product distribution, and measure how often the normal BCH/HKDF reproduction path returns the
+   fresh 32-byte key. The independently calculated most-likely-reading success probability is
+   49.19%; a random reading reaches the radius-two target ball with probability 121/32768, while
+   blind key guessing is 2^-256.
 
 ## What Can Go Wrong
 
@@ -228,12 +235,26 @@ npm run dev          # http://localhost:5173/crypto-lab-drift-key/
 ```
 
 ```bash
-npm test             # 186 unit tests (Vitest)
+npm test             # 197 unit tests (Vitest)
+npm run test:python  # browser-oracle parity and Python-kit tests
 npm run build        # typecheck + production build
 npx playwright install chromium
 npm run test:a11y    # the WCAG 2.1 AA gate, desktop and 380px
-npm run test:claims  # 36 claims tests, incl. the negative claim and the experience assertions
+npm run test:claims  # 43 claim, Challenge and Further reading browser tests
+npm run test:challenge-mutations # Tier A fail-closed mutation evidence
 ```
+
+The downloadable `python/` kit mirrors the browser game without third-party dependencies. It
+contains `oracle.py`, `run_game.py`, the starter and reference solution, a shared fixture and
+independent tests. The one-helper experiment does not claim reusable-helper security or robustness
+against active helper manipulation; those are separate properties in the sources below.
+
+## Primary Sources
+
+- **Noisy Source, Enrol & Reproduce, Measured Reliability, What the Helper Costs, Challenge.** Yevgeniy Dodis, Leonid Reyzin and Adam Smith, “Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data,” Lecture Notes in Computer Science, 2004, pp. 523–540. [doi:10.1007/978-3-540-24676-3_31](https://doi.org/10.1007/978-3-540-24676-3_31) — Noisy Source: The introduction and Section 2 separate a noisy source from the metric-space recovery guarantee used by the source model. Enrol & Reproduce: Construction 2 gives the code-offset sketch and Lemma 4.1 composes a secure sketch with extraction. Measured Reliability: The metric-space correctness definition supplies the decoding-radius boundary measured by the reliability sweep. What the Helper Costs: The secure-sketch entropy-loss theorem bounds average min-entropy loss by the binary code redundancy; it does not state this lab’s product-distribution attack rate. Challenge: The code-offset construction and its entropy-loss theorem explain why public helper data can coexist with a bound yet still permit recovery when the modeled source is too predictable. (Catalog EP2003-0235; Crossref checked 2026-12-13.)
+- **Enrol & Reproduce, Challenge.** H. Krawczyk and P. Eronen, “HMAC-based Extract-and-Expand Key Derivation Function (HKDF),” RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869) — Enrol & Reproduce: Sections 2–3 define the extract-and-expand interface used by the lab’s practical key-derivation step. Challenge: Appendix A supplies the independent HKDF-SHA-256 vectors already used to pin the browser and Python derivation paths. (Catalog CL18604; Crossref checked 2026-12-13.)
+- **Enrolling Twice, Why It Matters.** Ran Canetti, Benjamin Fuller, Omer Paneth, Leonid Reyzin and Adam Smith, “Reusable Fuzzy Extractors for Low-Entropy Distributions,” Journal of Cryptology, vol. 34, no. 1, 2021. [doi:10.1007/s00145-020-09367-8](https://doi.org/10.1007/s00145-020-09367-8) — Enrolling Twice: The security model and constructions explain why repeated helpers require a separate reusable-fuzzy-extractor guarantee. Why It Matters: The low-entropy reusable-helper setting marks the boundary between the one-enrolment exhibit and a reusable construction. (Catalog CL1010; Crossref checked 2026-12-13.)
+- **Why It Matters.** Hanwen Feng and Qiang Tang, “Computational Robust (Fuzzy) Extractors for CRS-Dependent Sources with Minimal Min-entropy,” Lecture Notes in Computer Science, 2021, pp. 689–717. [doi:10.1007/978-3-030-90453-1_24](https://doi.org/10.1007/978-3-030-90453-1_24) — Why It Matters: The robustness definition treats active helper manipulation, a property the ordinary code-offset construction here does not provide. (Catalog CL991; Crossref checked 2026-12-13.)
 
 ## Related Demos
 
@@ -251,7 +272,7 @@ npm run test:claims  # 36 claims tests, incl. the negative claim and the experie
 
 ## Build & Verify
 
-**224 checks: 186 unit (Vitest), 36 claims and 2 accessibility scans (Playwright).**
+**248 checks: 197 unit (Vitest), 6 Python-kit tests, 43 browser claims and 2 accessibility scans.**
 
 Known-answer and exhaustive verification:
 

@@ -1,0 +1,8 @@
+{
+  "source_bits": "101101001100101",
+  "message_bits": "1010110",
+  "salt_hex": "000102030405060708090a0b0c0d0e0f",
+  "codeword_bits": "100111101010110",
+  "helper_bits": "001010100110011",
+  "key_hex": "0d8ebd187d8d975e925b0d4aa791c57485c0ffa4a13d36d2ad2009426b2e8df1"
+}

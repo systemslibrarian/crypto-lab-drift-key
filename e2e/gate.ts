@@ -256,7 +256,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // ── The page really rendered ────────────────────────────────────────────
   await expect(page.locator('main')).toHaveCount(1);
-  await expect(page.locator('.tab-btn')).toHaveCount(6);
+  // Six original exhibits plus the standard final Challenge tab.
+  await expect(page.locator('.tab-btn')).toHaveCount(7);
   await expect(page.locator('h1')).toHaveCount(1);
 
   // The shared skip link points at an id that exists. axe's skip-link rule is
@@ -977,6 +978,23 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('#panel-context details.disclose > summary').first().click();
   await expect(page.locator('#panel-context details[open]')).toHaveCount(1);
   await scanAt('Explore Context: the references disclosure open');
+
+  // ── Challenge: a completed measurement and a named execution error ─────
+  await openTab(page, 'Challenge', '#challenge');
+  await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+  await scanAt('Challenge: the Python editor before runtime loading');
+
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    oracle.info()\n    return bytes(32)\n');
+  await page.locator('#student-trials').fill('10');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+  await scanAt('Challenge: a completed ten-trial recovery measurement');
+
+  await page.locator('#student-code').fill("def recover(oracle) -> bytes:\n    raise ValueError('a11y error state')\n");
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+  await expect(page.locator('#student-state')).toContainText('a11y error state');
+  await scanAt('Challenge: a named student exception');
 
   // ── Reset, which must restore the shipped defaults everywhere ───────────
   await page.locator('#scenario-reset').click();

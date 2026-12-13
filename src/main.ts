@@ -8,6 +8,7 @@ import { renderReusePanel } from './ui/panels/reuse';
 import { renderSourcePanel } from './ui/panels/source';
 import { scenarioBar } from './ui/scenario';
 import { Store } from './ui/state';
+import { readingSectionMarkup } from './reading';
 
 /**
  * Two ways to read this lab.
@@ -40,6 +41,10 @@ function panelRoot(name: string): HTMLElement | null {
 }
 
 function render(name: string): void {
+  if (name === 'challenge') {
+    void mountChallenge();
+    return;
+  }
   const root = panelRoot(name);
   if (!root) return;
   PANELS[name](root, store);
@@ -48,13 +53,14 @@ function render(name: string): void {
 
 function activate(name: string): void {
   activePanel = name;
+  const activeId = name === 'challenge' ? 'challenge' : `panel-${name}`;
   for (const tab of document.querySelectorAll<HTMLButtonElement>('.tab-btn')) {
     const active = tab.dataset.panel === name;
     tab.setAttribute('aria-selected', active ? 'true' : 'false');
     tab.tabIndex = active ? 0 : -1;
   }
   for (const panel of document.querySelectorAll<HTMLElement>('.panel')) {
-    panel.hidden = panel.id !== `panel-${name}`;
+    panel.hidden = panel.id !== activeId;
   }
   if (!rendered.has(name)) render(name);
 }
@@ -106,6 +112,36 @@ function setMode(next: 'guided' | 'explore'): void {
   else if (!rendered.has(activePanel)) render(activePanel);
 }
 
+const reading = document.querySelector<HTMLElement>('#lecture-reading');
+if (!reading) throw new Error('missing Further reading section');
+reading.innerHTML = readingSectionMarkup();
+
+const challenge = document.querySelector<HTMLElement>('#challenge');
+const challengeCallout = document.querySelector<HTMLAnchorElement>('.challenge-callout a');
+if (!challenge || !challengeCallout) throw new Error('missing Challenge shell');
+const challengePanel = challenge;
+
+let challengeMount: Promise<void> | undefined;
+function mountChallenge(): Promise<void> {
+  if (challengeMount) return challengeMount;
+  challengeMount = import('./student-challenge').then(({ mountDriftKeyChallenge }) => {
+    challengePanel.replaceChildren();
+    mountDriftKeyChallenge(challengePanel);
+  });
+  return challengeMount;
+}
+
+function openChallenge(): void {
+  setMode('explore');
+  activate('challenge');
+}
+
+function routeHash(): void {
+  const legacy = location.hash === '#student-adversary' || location.hash === '#attack-challenge';
+  if (legacy) history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  if (legacy || location.hash === '#challenge' || location.hash.startsWith('#share=')) openChallenge();
+}
+
 function wireTabs(): void {
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tab-btn')];
   tabs.forEach((tab, index) => {
@@ -123,6 +159,8 @@ function wireTabs(): void {
 
 document.querySelector('#mode-guided')?.addEventListener('click', () => setMode('guided'));
 document.querySelector('#mode-explore')?.addEventListener('click', () => setMode('explore'));
+challengeCallout.addEventListener('click', () => openChallenge());
+window.addEventListener('hashchange', routeHash);
 
 store.subscribe(() => {
   renderScenario();
@@ -137,3 +175,4 @@ renderScenario();
 renderGuidedRoot();
 void store.enrolNow();
 store.sampleAgain();
+routeHash();

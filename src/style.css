@@ -137,6 +137,24 @@ body {
 }
 .cl-hero-why-label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); }
 .cl-hero-why-text { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.5; }
+.challenge-callout {
+  margin: 0 0 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 58%, var(--border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.challenge-callout a { display: block; padding: 0.45rem 0.8rem; font-weight: 700; text-decoration: none; }
+.challenge-callout a:hover { text-decoration: underline; }
+.challenge-shell { scroll-margin-top: 5rem; }
+.challenge-loading { color: var(--text-muted); }
+#challenge.student-workspace {
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--bg);
+  --student-border-strong: var(--control-border);
+  --student-alarm-ink: #ffd9dd;
+  --student-ok-ink: #c9f8df;
+}
 @media (max-width: 640px) {
   .cl-hero { flex-direction: column; }
   .cl-hero-why { flex-basis: auto; width: 100%; }
@@ -211,6 +229,22 @@ summary:focus-visible,
 .panel { padding-top: 0.4rem; }
 .panel-intro { margin-bottom: 1.2rem; }
 .panel-intro p { color: var(--text-dim); }
+
+.reading-section {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: clamp(0.9rem, 2.5vw, 1.5rem);
+  margin: 1.5rem 0 2.5rem;
+}
+.reading-section h2 { margin: 0 0 0.5rem; }
+.reading-section p,
+.reading-section li { color: var(--text-dim); }
+.reading-list { margin: 1rem 0 0; padding-left: 1.4rem; }
+.reading-list li + li { margin-top: 1.1rem; }
+.reading-refs { display: block; color: var(--accent); font-weight: 700; }
+.reading-why { margin: 0.35rem 0 0; color: var(--text-muted); }
+.reading-section a { overflow-wrap: anywhere; }
 
 /* ── Controls ─────────────────────────────────────────────────────────── */
 .control-row {

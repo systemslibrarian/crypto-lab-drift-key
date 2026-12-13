@@ -27,7 +27,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'a11y', testMatch: /a11y\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
-    { name: 'claims', testMatch: /claims\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'claims', testMatch: /(?:claims|challenge)\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
     // Build before serving. `vite preview` serves whatever is already in dist/,

@@ -652,7 +652,9 @@ test.describe('the page tells the truth about itself', () => {
         .map((el) => `${el.tagName.toLowerCase()}#${el.id}`),
     );
     expect(painting).toEqual([]);
-    await expect(page.locator('.panel[hidden]')).toHaveCount(5);
+    // Six inactive panels are now hidden: the five original Explore exhibits
+    // plus the added final Challenge panel.
+    await expect(page.locator('.panel[hidden]')).toHaveCount(6);
   });
 
   test('the bit grids say in words what they draw', async ({ page }) => {

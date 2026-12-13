@@ -1,10 +1,25 @@
 import { defineConfig, configDefaults } from 'vitest/config';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 // base must match the GitHub Pages project subpath:
 // https://systemslibrarian.github.io/crypto-lab-drift-key/
 export default defineConfig({
   base: '/crypto-lab-drift-key/',
+  plugins: [
+    pyodideAssets(),
+    pythonKit({
+      directory: 'python',
+      fileName: 'drift-key-python-kit.zip',
+      prefix: 'drift-key-python-kit',
+    }),
+  ],
   worker: { format: 'es' },
+  build: {
+    target: 'es2022',
+    sourcemap: true,
+    rollupOptions: { input: { index: 'index.html' } },
+  },
   test: {
     // Colocated unit tests only; keep the Playwright specs in e2e/ out of the
     // Vitest run (template §1: `test.include: ['src/**/*.test.ts']`).
