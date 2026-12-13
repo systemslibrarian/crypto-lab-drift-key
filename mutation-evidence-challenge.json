@@ -1,59 +1,59 @@
 {
-  "recordedAt": "2026-12-13T15:09:44.230Z",
+  "recordedAt": "2026-12-13T15:20:21.556Z",
   "baselinePassed": true,
-  "baselineArtifactSha256": "eedd8437ee9d5a97105e0f42e396357830c65395c6003b29d23aa191a3eaa491",
+  "baselineArtifactSha256": "33027d7634c1c687119b84387e6acd370df75b4b17b89d0dc4b9e38f609f68cf",
   "sourceSha256": "91f7c442eea5372c94415be92514d2ed3395b641eae3e4c78e4d998e2ad9590e",
   "mutations": [
     {
       "name": "reproduction proof omitted",
       "owner": "requires both exact equality and a key returned by the valid reproduction path",
-      "mutantArtifactSha256": "59d62350917dfb52fc723e365715b025eebab80a6b25c4116e53095448f250c6",
+      "mutantArtifactSha256": "2a01cc547d82c2393e4df4d1a3ca73be73ff7d10321524141401a072a646914e",
       "killed": true
     },
     {
       "name": "exact key equality omitted",
       "owner": "requires both exact equality and a key returned by the valid reproduction path",
-      "mutantArtifactSha256": "72f62df8b329e1bad2910cf033693576937770829b76e2361c24d050fa37491b",
+      "mutantArtifactSha256": "b96f15d9c9366b7cd23dbf830f8481616bcbe9e6a644d7c72bb5a754aaa600dd",
       "killed": true
     },
     {
       "name": "all reproduction keys accepted as exact",
       "owner": "requires both exact equality and a key returned by the valid reproduction path",
-      "mutantArtifactSha256": "97a7917a9711398b640ba41fe9304bbb6001f3a0d91d918edc7942cd0375ac7b",
+      "mutantArtifactSha256": "2e4f306f05d34d830eef76b7b825b5a8564b658c5e33d3b14f8daaa263cbaeb0",
       "killed": true
     },
     {
       "name": "second recovery guess allowed",
       "owner": "enforces one reproduction call and ends the game on an over-budget query",
-      "mutantArtifactSha256": "85d2e39b2a4ba8ef35ac367118e4e368e430ac51cad72eabe66a3b2952926e35",
+      "mutantArtifactSha256": "0b12ff5a7d7deee60307b3fb662cc9ee2a8e6e572a80809cb76611625a8fd3d7",
       "killed": true
     },
     {
       "name": "thirty-one-byte result accepted",
       "owner": "rejects malformed readings, return types and lengths with the actual cause",
-      "mutantArtifactSha256": "a26abe7b1cf5c6dfd9ae664ff2b4a8db7a566a10a39725db17ef5ce33cd44445",
+      "mutantArtifactSha256": "94fc87a0cf75c3d6a7f12133411c40fcd26bcf337dc91fd5335d38e8504dbeae",
       "killed": true
     },
     {
       "name": "bit value two accepted",
       "owner": "rejects malformed readings, return types and lengths with the actual cause",
-      "mutantArtifactSha256": "f7a3be656371e17a66270cd4e95e36db4449a39237463425303cd0bb0e977b97",
+      "mutantArtifactSha256": "8ffa72c2a35b3a3f02243f4229136540556584b789d925824a7a69bb26883682",
       "killed": true
     },
     {
       "name": "source model skew changed",
       "owner": "pins the disclosed product model, one-guess budget and independent prediction",
-      "mutantArtifactSha256": "e5466e2e697f63864a888500497a164525743a79b8d86bb7b358f217b0385c27",
+      "mutantArtifactSha256": "d0089380a5c0ad6bd4ef22827f345e2f760268a30bec1cf6df4f8c92966e6a77",
       "killed": true
     },
     {
       "name": "short platform word accepted",
       "owner": "rejects invalid platform material before exposing an oracle",
-      "mutantArtifactSha256": "4eceae98a4eaa6f2d0151f3220c2ec3a25574b042fddaf466183e3e16f64cc30",
+      "mutantArtifactSha256": "c5ca610881052a587a2f1755e2daf0beeecca19a0e94ccf1b43ba05233c18f35",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "eedd8437ee9d5a97105e0f42e396357830c65395c6003b29d23aa191a3eaa491",
+  "restoredArtifactSha256": "33027d7634c1c687119b84387e6acd370df75b4b17b89d0dc4b9e38f609f68cf",
   "allKilled": true
 }

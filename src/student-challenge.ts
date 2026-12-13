@@ -59,7 +59,7 @@ export function mountDriftKeyChallenge(panel: HTMLElement): StudentWorkspace {
   return mountStudentWorkspace(panel, {
     exercises: [exercise],
     kind: 'Recover',
-    level: 'Intermediate',
+    level: 'Advanced',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: 'Recover a fresh 32-byte key from public helper data and a disclosed weak-source model.',
