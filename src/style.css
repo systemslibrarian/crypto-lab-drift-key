@@ -138,12 +138,12 @@ body {
 .cl-hero-why-label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); }
 .cl-hero-why-text { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.5; }
 .challenge-callout {
-  margin: 0 0 0.65rem;
+  margin: 0;
   border: 1px solid color-mix(in srgb, var(--accent) 58%, var(--border));
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--accent) 8%, var(--surface));
 }
-.challenge-callout a { display: block; padding: 0.45rem 0.8rem; font-weight: 700; text-decoration: none; }
+.challenge-callout a { display: block; padding: 0 0.65rem; font-weight: 700; text-decoration: none; }
 .challenge-callout a:hover { text-decoration: underline; }
 .challenge-shell { scroll-margin-top: 5rem; }
 .challenge-loading { color: var(--text-muted); }
