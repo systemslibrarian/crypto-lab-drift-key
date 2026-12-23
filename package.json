@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run reading:check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check",
     "test:python": "python3 -m unittest discover -s python/tests -v",
     "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
     "test:a11y": "playwright test --project=a11y",

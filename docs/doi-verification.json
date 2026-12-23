@@ -1,0 +1,64 @@
+{
+  "checkedUtc": "2026-12-13",
+  "scope": "One record for every DOI in src/reading.json, carried over from the notes this repository already kept in src/reading.ts and README.md: the relevant sections were read from the Master Catalog copies before the notes were written, and DOI metadata was verified with Crossref on 13 December 2026; the RFC Editor record supplied the RFC series fields Crossref omits. Nothing was looked up again when this file was made.",
+  "records": [
+    {
+      "doi": "10.1007/978-3-540-24676-3_31",
+      "title": "Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data",
+      "authors": [
+        "Yevgeniy Dodis",
+        "Leonid Reyzin",
+        "Adam Smith"
+      ],
+      "year": 2004,
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "523-540",
+      "catalogId": "EP2003-0235",
+      "citation": "Yevgeniy Dodis, Leonid Reyzin and Adam Smith, “Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data,” Lecture Notes in Computer Science, 2004, pp. 523–540.",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.17487/RFC5869",
+      "title": "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+      "authors": [
+        "H. Krawczyk",
+        "P. Eronen"
+      ],
+      "year": 2010,
+      "venue": "RFC 5869",
+      "catalogId": "CL18604",
+      "citation": "H. Krawczyk and P. Eronen, “HMAC-based Extract-and-Expand Key Derivation Function (HKDF),” RFC 5869, 2010.",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1007/s00145-020-09367-8",
+      "title": "Reusable Fuzzy Extractors for Low-Entropy Distributions",
+      "authors": [
+        "Ran Canetti",
+        "Benjamin Fuller",
+        "Omer Paneth",
+        "Leonid Reyzin",
+        "Adam Smith"
+      ],
+      "year": 2021,
+      "venue": "Journal of Cryptology, vol. 34, no. 1",
+      "catalogId": "CL1010",
+      "citation": "Ran Canetti, Benjamin Fuller, Omer Paneth, Leonid Reyzin and Adam Smith, “Reusable Fuzzy Extractors for Low-Entropy Distributions,” Journal of Cryptology, vol. 34, no. 1, 2021.",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1007/978-3-030-90453-1_24",
+      "title": "Computational Robust (Fuzzy) Extractors for CRS-Dependent Sources with Minimal Min-entropy",
+      "authors": [
+        "Hanwen Feng",
+        "Qiang Tang"
+      ],
+      "year": 2021,
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "689-717",
+      "catalogId": "CL991",
+      "citation": "Hanwen Feng and Qiang Tang, “Computational Robust (Fuzzy) Extractors for CRS-Dependent Sources with Minimal Min-entropy,” Lecture Notes in Computer Science, 2021, pp. 689–717.",
+      "checkedUtc": "2026-12-13"
+    }
+  ]
+}

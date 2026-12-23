@@ -1,0 +1,34 @@
+[
+  {
+    "label": "Noisy Source, Enrol & Reproduce, Measured Reliability, What the Helper Costs, Challenge",
+    "citation": "Yevgeniy Dodis, Leonid Reyzin and Adam Smith, “Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data,” Lecture Notes in Computer Science, 2004, pp. 523–540.",
+    "doi": "10.1007/978-3-540-24676-3_31",
+    "catalogId": "EP2003-0235",
+    "checkedUtc": "2026-12-13",
+    "note": "Noisy Source: The introduction and Section 2 separate a noisy source from the metric-space recovery guarantee used by the source model. Enrol & Reproduce: Construction 2 gives the code-offset sketch and Lemma 4.1 composes a secure sketch with extraction. Measured Reliability: The metric-space correctness definition supplies the decoding-radius boundary measured by the reliability sweep. What the Helper Costs: The secure-sketch entropy-loss theorem bounds average min-entropy loss by the binary code redundancy; it does not state this lab’s product-distribution attack rate. Challenge: The code-offset construction and its entropy-loss theorem: the helper may cost up to n − k bits of the source’s min-entropy, so a source with less min-entropy than that may keep no secret at all."
+  },
+  {
+    "label": "Enrol & Reproduce, Challenge",
+    "citation": "H. Krawczyk and P. Eronen, “HMAC-based Extract-and-Expand Key Derivation Function (HKDF),” RFC 5869, 2010.",
+    "doi": "10.17487/RFC5869",
+    "catalogId": "CL18604",
+    "checkedUtc": "2026-12-13",
+    "note": "Enrol & Reproduce: Sections 2–3 define the extract-and-expand interface used by the lab’s practical key-derivation step. Challenge: Appendix A gives the HKDF-SHA-256 test vectors that both the page’s and the Python kit’s key derivation are checked against."
+  },
+  {
+    "label": "Enrolling Twice, Why It Matters",
+    "citation": "Ran Canetti, Benjamin Fuller, Omer Paneth, Leonid Reyzin and Adam Smith, “Reusable Fuzzy Extractors for Low-Entropy Distributions,” Journal of Cryptology, vol. 34, no. 1, 2021.",
+    "doi": "10.1007/s00145-020-09367-8",
+    "catalogId": "CL1010",
+    "checkedUtc": "2026-12-13",
+    "note": "Enrolling Twice: The security model and constructions explain why repeated helpers require a separate reusable-fuzzy-extractor guarantee. Why It Matters: The low-entropy reusable-helper setting marks the boundary between the one-enrolment exhibit and a reusable construction."
+  },
+  {
+    "label": "Why It Matters",
+    "citation": "Hanwen Feng and Qiang Tang, “Computational Robust (Fuzzy) Extractors for CRS-Dependent Sources with Minimal Min-entropy,” Lecture Notes in Computer Science, 2021, pp. 689–717.",
+    "doi": "10.1007/978-3-030-90453-1_24",
+    "catalogId": "CL991",
+    "checkedUtc": "2026-12-13",
+    "note": "Why It Matters: The robustness definition treats active helper manipulation, a property the ordinary code-offset construction here does not provide."
+  }
+]

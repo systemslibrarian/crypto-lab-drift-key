@@ -79,7 +79,8 @@ the readings — the error-correcting code, the helper data, the key derivation 
 
 There are two ways in. **Guided tour** is the default: five scenes, one thing to press at a time,
 each scene's result directly beneath its own action, and the whole argument in about ninety
-seconds. **Explore freely** is the six-panel lab below, with every control.
+seconds. **Explore freely** is the six-panel lab below, with every control. The numbered strip under
+the Challenge link lists every exhibit in both modes; pressing a cell opens that exhibit in Explore.
 
 A persistent **scenario bar** names the settings every exhibit is reading — `Healthy source`,
 `Too noisy`, `Weak source`, or `Custom` — with the code, the re-read noise, the residual bound, and
@@ -242,7 +243,7 @@ npm run dev          # http://localhost:5173/crypto-lab-drift-key/
 ```bash
 npm test             # 208 unit tests (Vitest); one of them runs the Python-kit tests
 npm run test:python  # the 24 Python-kit tests on their own
-npm run build        # typecheck + production build
+npm run build        # reading-list check + typecheck + production build
 npx playwright install chromium
 npm run test:a11y    # the WCAG 2.1 AA gate, desktop and 380px
 npm run test:claims  # 44 claim, Challenge and Further reading browser tests
@@ -256,27 +257,6 @@ process, as the page does, so the program sees only what the oracle returns. The
 kit's tests both check (the cell model and every refused input with its message), the RFC 5869
 HKDF vectors and its own tests. The one-helper experiment does not claim reusable-helper security or robustness
 against active helper manipulation; those are separate properties in the sources below.
-
-## Primary Sources
-
-- **Noisy Source, Enrol & Reproduce, Measured Reliability, What the Helper Costs, Challenge.** Yevgeniy Dodis, Leonid Reyzin and Adam Smith, “Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data,” Lecture Notes in Computer Science, 2004, pp. 523–540. [doi:10.1007/978-3-540-24676-3_31](https://doi.org/10.1007/978-3-540-24676-3_31) — Noisy Source: The introduction and Section 2 separate a noisy source from the metric-space recovery guarantee used by the source model. Enrol & Reproduce: Construction 2 gives the code-offset sketch and Lemma 4.1 composes a secure sketch with extraction. Measured Reliability: The metric-space correctness definition supplies the decoding-radius boundary measured by the reliability sweep. What the Helper Costs: The secure-sketch entropy-loss theorem bounds average min-entropy loss by the binary code redundancy; it does not state this lab’s product-distribution attack rate. Challenge: The code-offset construction and its entropy-loss theorem: the helper may cost up to n − k bits of the source’s min-entropy, so a source with less min-entropy than that may keep no secret at all. (Catalog EP2003-0235; Crossref checked 2026-12-13.)
-- **Enrol & Reproduce, Challenge.** H. Krawczyk and P. Eronen, “HMAC-based Extract-and-Expand Key Derivation Function (HKDF),” RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869) — Enrol & Reproduce: Sections 2–3 define the extract-and-expand interface used by the lab’s practical key-derivation step. Challenge: Appendix A gives the HKDF-SHA-256 test vectors that both the page’s and the Python kit’s key derivation are checked against. (Catalog CL18604; Crossref checked 2026-12-13.)
-- **Enrolling Twice, Why It Matters.** Ran Canetti, Benjamin Fuller, Omer Paneth, Leonid Reyzin and Adam Smith, “Reusable Fuzzy Extractors for Low-Entropy Distributions,” Journal of Cryptology, vol. 34, no. 1, 2021. [doi:10.1007/s00145-020-09367-8](https://doi.org/10.1007/s00145-020-09367-8) — Enrolling Twice: The security model and constructions explain why repeated helpers require a separate reusable-fuzzy-extractor guarantee. Why It Matters: The low-entropy reusable-helper setting marks the boundary between the one-enrolment exhibit and a reusable construction. (Catalog CL1010; Crossref checked 2026-12-13.)
-- **Why It Matters.** Hanwen Feng and Qiang Tang, “Computational Robust (Fuzzy) Extractors for CRS-Dependent Sources with Minimal Min-entropy,” Lecture Notes in Computer Science, 2021, pp. 689–717. [doi:10.1007/978-3-030-90453-1_24](https://doi.org/10.1007/978-3-030-90453-1_24) — Why It Matters: The robustness definition treats active helper manipulation, a property the ordinary code-offset construction here does not provide. (Catalog CL991; Crossref checked 2026-12-13.)
-
-## Related Demos
-
-- [crypto-lab-syndrome-drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/) —
-  syndrome decoding as a *hardness* assumption. The same syndrome, used for the opposite purpose:
-  here it is the thing the helper reveals, there it is the thing that must stay hard.
-- [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) —
-  error-correcting codes where knowing the decoder *is* the trapdoor.
-- [crypto-lab-kdf-chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) — what a
-  key-derivation function is doing, step by step.
-- [crypto-lab-entropy-collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/) —
-  what happens to a system when its entropy source is not what it was believed to be.
-- [crypto-lab-quantum-entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/) —
-  extracting a key from a physical randomness source.
 
 ## Build & Verify
 
@@ -378,6 +358,48 @@ that would agree with the prediction by construction. In a worker, on a laptop: 
 reproductions in 210 ms on BCH(127, 64), and about 5,400 in 1.5 s on BCH(255, 131). The exhaustive
 BCH(15, 7) test suite decodes about 139,000 received words, cross-checking most of them against a
 brute-force search over all 128 codewords.
+
+## Further Reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Noisy Source, Enrol & Reproduce, Measured Reliability, What the Helper Costs, Challenge.** Yevgeniy Dodis, Leonid Reyzin and Adam Smith, “Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data,” Lecture Notes in Computer Science, 2004, pp. 523–540. [doi:10.1007/978-3-540-24676-3_31](https://doi.org/10.1007/978-3-540-24676-3_31). Noisy Source: The introduction and Section 2 separate a noisy source from the metric-space recovery guarantee used by the source model. Enrol & Reproduce: Construction 2 gives the code-offset sketch and Lemma 4.1 composes a secure sketch with extraction. Measured Reliability: The metric-space correctness definition supplies the decoding-radius boundary measured by the reliability sweep. What the Helper Costs: The secure-sketch entropy-loss theorem bounds average min-entropy loss by the binary code redundancy; it does not state this lab’s product-distribution attack rate. Challenge: The code-offset construction and its entropy-loss theorem: the helper may cost up to n − k bits of the source’s min-entropy, so a source with less min-entropy than that may keep no secret at all.
+- **Enrol & Reproduce, Challenge.** H. Krawczyk and P. Eronen, “HMAC-based Extract-and-Expand Key Derivation Function (HKDF),” RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). Enrol & Reproduce: Sections 2–3 define the extract-and-expand interface used by the lab’s practical key-derivation step. Challenge: Appendix A gives the HKDF-SHA-256 test vectors that both the page’s and the Python kit’s key derivation are checked against.
+- **Enrolling Twice, Why It Matters.** Ran Canetti, Benjamin Fuller, Omer Paneth, Leonid Reyzin and Adam Smith, “Reusable Fuzzy Extractors for Low-Entropy Distributions,” Journal of Cryptology, vol. 34, no. 1, 2021. [doi:10.1007/s00145-020-09367-8](https://doi.org/10.1007/s00145-020-09367-8). Enrolling Twice: The security model and constructions explain why repeated helpers require a separate reusable-fuzzy-extractor guarantee. Why It Matters: The low-entropy reusable-helper setting marks the boundary between the one-enrolment exhibit and a reusable construction.
+- **Why It Matters.** Hanwen Feng and Qiang Tang, “Computational Robust (Fuzzy) Extractors for CRS-Dependent Sources with Minimal Min-entropy,” Lecture Notes in Computer Science, 2021, pp. 689–717. [doi:10.1007/978-3-030-90453-1_24](https://doi.org/10.1007/978-3-030-90453-1_24). Why It Matters: The robustness definition treats active helper manipulation, a property the ordinary code-offset construction here does not provide.
+
+<!-- END GENERATED FURTHER READING -->
+
+The list lives in `src/reading.json` and is written here and into the page by
+`npm run reading:write`; `docs/doi-verification.json` holds one bibliographic record per DOI.
+
+## Related Demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Syndrome Drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/)
+- [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/)
+- [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/)
+- [Quantum Entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/)
+- [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+### How the related labs connect to this one
+
+- [crypto-lab-syndrome-drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/) —
+  syndrome decoding as a *hardness* assumption. The same syndrome, used for the opposite purpose:
+  here it is the thing the helper reveals, there it is the thing that must stay hard.
+- [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) —
+  error-correcting codes where knowing the decoder *is* the trapdoor.
+- [crypto-lab-kdf-chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) — what a
+  key-derivation function is doing, step by step.
+- [crypto-lab-entropy-collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/) —
+  what happens to a system when its entropy source is not what it was believed to be.
+- [crypto-lab-quantum-entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/) —
+  extracting a key from a physical randomness source.
 
 ---
 

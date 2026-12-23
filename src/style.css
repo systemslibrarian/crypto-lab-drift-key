@@ -74,7 +74,7 @@ body {
   max-width: 68rem;
   margin: 0 auto;
   padding-inline: clamp(1rem, 3vw, 2rem);
-  padding-block: 0 3rem;
+  padding-block: 0;
 }
 
 #app p {
@@ -145,7 +145,6 @@ body {
 }
 .challenge-callout a { display: block; padding: 0 0.65rem; font-weight: 700; text-decoration: none; }
 .challenge-callout a:hover { text-decoration: underline; }
-.challenge-shell { scroll-margin-top: 5rem; }
 .challenge-loading { color: var(--text-muted); }
 #challenge.student-workspace {
   --student-surface: var(--surface);
@@ -190,7 +189,7 @@ body {
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--warn) 9%, var(--surface));
   padding: 0.8rem 1rem;
-  margin-bottom: 1.5rem;
+  margin: 1.5rem 0;
 }
 .model-banner-label {
   flex: 0 0 auto;
@@ -203,28 +202,64 @@ body {
 }
 .model-banner p { margin: 0; font-size: 0.93rem; color: var(--text-dim); }
 
-/* ── Tabs ─────────────────────────────────────────────────────────────── */
-.tabs { margin-bottom: 1.2rem; }
-.tab-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.tab-btn {
-  font: inherit;
-  font-size: 0.86rem;
-  font-weight: 600;
-  padding: 0.5rem 0.85rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--control-border);
+/* ── The exhibit strip (Explore's tab list) ───────────────────────────────
+   The shared strip every lab uses. --strip-line is the cell boundary:
+   --control-border is 6.32:1 on the page, 5.74:1 on a cell and 4.85:1 on a
+   hovered cell. Each cell draws its own top and left line as a real border (the
+   non-text gate in e2e/nontext.ts measures borders, not box-shadows); the list
+   draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
+.exhibit-strip[role='tablist'] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.65rem 0.7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
   background: var(--surface);
-  color: var(--text-dim);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: left;
   cursor: pointer;
-  min-height: 40px;
 }
-.tab-btn:hover { background: var(--surface-2); color: var(--text); }
-.tab-btn[aria-selected='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+.exhibit-strip-num { display: block; margin-bottom: 0.2rem; color: var(--text-dim); font-size: 0.68rem; letter-spacing: 0.08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+/* Inside the cell: the list clips its children, so a ring drawn outside would be cut off. */
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected='true'] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected='true'] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  /* Three columns: two rows of three, and the Challenge across the last row. The strip is tighter
+     here because the tour's first button must stay within 1.25 phone screens (e2e/claims.spec.ts). */
+  .exhibit-strip { margin: 0.5rem 0; }
+  .exhibit-strip[role='tablist'] { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .exhibit-strip-item { min-height: 2.75rem; padding: 0.25rem 0.5rem; font-size: 0.78rem; line-height: 1.2; }
+  .exhibit-strip-num { margin-bottom: 0.1rem; line-height: 1.1; }
+  .exhibit-strip-item:last-child { grid-column: 1 / -1; }
 }
-.tab-btn:focus-visible,
+@media (forced-colors: active) {
+  .exhibit-strip-item[aria-selected='true'] { border-bottom-color: Highlight; }
+}
+
 .btn:focus-visible,
 .seg-btn:focus-visible,
 .select:focus-visible,
@@ -237,25 +272,9 @@ summary:focus-visible,
   outline-offset: 2px;
 }
 
-.panel { padding-top: 0.4rem; }
+.panel { padding-top: 0.4rem; scroll-margin-top: 5rem; }
 .panel-intro { margin-bottom: 1.2rem; }
 .panel-intro p { color: var(--text-dim); }
-
-.reading-section {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  padding: clamp(0.9rem, 2.5vw, 1.5rem);
-  margin: 1.5rem 0 2.5rem;
-}
-.reading-section h2 { margin: 0 0 0.5rem; }
-.reading-section p,
-.reading-section li { color: var(--text-dim); }
-.reading-list { margin: 1rem 0 0; padding-left: 1.4rem; }
-.reading-list li + li { margin-top: 1.1rem; }
-.reading-refs { display: block; color: var(--accent); font-weight: 700; }
-.reading-why { margin: 0.35rem 0 0; color: var(--text-muted); }
-.reading-section a { overflow-wrap: anywhere; }
 
 /* ── Controls ─────────────────────────────────────────────────────────── */
 .control-row {
@@ -569,16 +588,41 @@ summary:focus-visible,
 .sub-block { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 0.8rem 0.95rem; margin: 0.9rem 0; }
 .hash-row { margin: 0.6rem 0; }
 
-/* ── Scripture footer (template §3.3) ─────────────────────────────────── */
-.scripture-footer {
-  margin-top: 3rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 0.86rem;
+/* ── The end of the page: Further reading, Related demos, the verse ───────
+   The shared rules every lab uses. All three sit in #app after <main>, so they
+   share the exhibits' column. The paragraph, heading and pill rules are scoped
+   under an id because #app p, #app h2 and #app a would otherwise win. */
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  /* A link to this address lands just under the sticky top bar. */
+  scroll-margin-top: 5rem;
 }
-.scripture-footer p { max-width: none; }
-.footer-links a { color: var(--text-dim); }
+#further-reading h2,
+#app .related-demos h2 { margin: 0 0 0.5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 0.85rem; max-width: none; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: 0.65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+#app .related-demos a {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+#app .related-demos a:hover,
+#app .related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+#app .scripture-footer p { margin: 0.35rem 0; max-width: none; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem 0.9rem 0.85rem; }
+}
 
 /* ── Reduced motion ───────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -704,15 +748,14 @@ summary:focus-visible,
 .stage-caption { font-size: 0.92rem; color: var(--text-dim); max-width: 68ch; }
 
 /* ── Explore grouping ─────────────────────────────────────────────────── */
-.tab-group-label { margin: 0 0 0.4rem; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
-.tab-group-sep { display: inline-block; width: 1px; align-self: stretch; background: var(--border); margin: 0 0.3rem; }
-.tab-group-legend { margin: 0.5rem 0 0; font-size: 0.82rem; color: var(--text-muted); }
+.tab-group-legend { font-size: 0.82rem; color: var(--text-muted); }
 
 
 /* ── Phone layout ─────────────────────────────────────────────────────────
-   The fleet-standard hero is ~570px at 390px wide and the simulated-source
-   banner is not optional, so most of the first screen is spoken for before the
-   lab begins. Everything BELOW those and above the first action is therefore
+   The fleet-standard hero is ~570px at 390px wide with the Challenge link and
+   the exhibit strip under it, so most of the first screen is spoken for before
+   the lab begins; the simulated-source banner follows the tour's scene for that
+   reason. Everything below the strip and above the first action is therefore
    compacted rather than merely reflowed: the progress rail becomes numbered
    pips with one title, the mode note drops, and the scenario bar and banner
    tighten. Measured: the first action moved from 2.23 viewports to the figure
@@ -753,6 +796,7 @@ summary:focus-visible,
 
   .cl-hero { margin-bottom: 1rem; }
   .cl-hero-desc { font-size: 0.95rem; }
+  #app .cl-hero-why-text { margin-bottom: 0; }
 
   /* The rail already says which step this is, so the sentence that repeats it
      goes to assistive technology only rather than taking a line of the phone's
@@ -766,7 +810,7 @@ summary:focus-visible,
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .model-banner { margin-bottom: 0.8rem; }
+  .model-banner { margin: 1rem 0 0.8rem; }
   .scenario-bar { margin-bottom: 0.7rem; }
   .rail { margin-bottom: 0.7rem; }
 }

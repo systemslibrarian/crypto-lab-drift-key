@@ -185,7 +185,33 @@
         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
       </aside>
 
+      <!-- The exhibit strip. It is on screen in both modes: a cell opens its exhibit in Explore mode,
+           and no cell is selected while the guided tour is showing. -->
+      <nav aria-label="Exhibits">
+        <div class="exhibit-strip" role="tablist" aria-label="Drift Key exhibits">
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-source" aria-selected="false" aria-controls="panel-source" data-panel="source"><span class="exhibit-strip-num" aria-hidden="true">01</span> Noisy Source</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-enroll" aria-selected="false" aria-controls="panel-enroll" data-panel="enroll" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Enrol &amp; Reproduce</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-reliability" aria-selected="false" aria-controls="panel-reliability" data-panel="reliability" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Measured Reliability</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-cost" aria-selected="false" aria-controls="panel-cost" data-panel="cost" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> What the Helper Costs</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-reuse" aria-selected="false" aria-controls="panel-reuse" data-panel="reuse" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> Enrolling Twice</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-context" aria-selected="false" aria-controls="panel-context" data-panel="context" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> Why It Matters</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-challenge" aria-selected="false" aria-controls="challenge" data-panel="challenge" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</button>
+        </div>
+      </nav>
+
       <main>
+      <div id="scenario-slot"></div>
+
+      <nav class="mode-switch" aria-label="How to read this lab">
+        <div class="seg" role="group" aria-label="Mode">
+          <button class="seg-btn" type="button" id="mode-guided" aria-pressed="true">Guided tour</button>
+          <button class="seg-btn" type="button" id="mode-explore" aria-pressed="false">Explore freely</button>
+        </div>
+        <p class="mode-note" id="mode-note">Five steps, about ninety seconds. One thing to press at a time.</p>
+      </nav>
+
+      <div id="guided"></div>
+
       <div class="model-banner" role="note" aria-label="What is modelled">
         <span class="model-banner-label">SIMULATED SOURCE</span>
         <div class="model-banner-body">
@@ -215,38 +241,11 @@
         </div>
       </div>
 
-      <div id="scenario-slot"></div>
-
-      <nav class="mode-switch" aria-label="How to read this lab">
-        <div class="seg" role="group" aria-label="Mode">
-          <button class="seg-btn" type="button" id="mode-guided" aria-pressed="true">Guided tour</button>
-          <button class="seg-btn" type="button" id="mode-explore" aria-pressed="false">Explore freely</button>
-        </div>
-        <p class="mode-note" id="mode-note">Five steps, about ninety seconds. One thing to press at a time.</p>
-      </nav>
-
-      <div id="guided"></div>
-
       <div id="explore" hidden>
-        <nav class="tabs" aria-label="Exhibits">
-          <p class="tab-group-label" id="group-back">Can the key come back?</p>
-          <div class="tab-list" role="tablist" aria-label="Drift Key exhibits">
-            <button class="tab-btn" role="tab" id="tab-source" aria-selected="true" aria-controls="panel-source" data-panel="source">Noisy Source</button>
-            <button class="tab-btn" role="tab" id="tab-enroll" aria-selected="false" aria-controls="panel-enroll" data-panel="enroll" tabindex="-1">Enrol &amp; Reproduce</button>
-            <button class="tab-btn" role="tab" id="tab-reliability" aria-selected="false" aria-controls="panel-reliability" data-panel="reliability" tabindex="-1">Measured Reliability</button>
-            <span class="tab-group-sep" aria-hidden="true"></span>
-            <button class="tab-btn" role="tab" id="tab-cost" aria-selected="false" aria-controls="panel-cost" data-panel="cost" tabindex="-1">What the Helper Costs</button>
-            <button class="tab-btn" role="tab" id="tab-reuse" aria-selected="false" aria-controls="panel-reuse" data-panel="reuse" tabindex="-1">Enrolling Twice</button>
-            <span class="tab-group-sep" aria-hidden="true"></span>
-            <button class="tab-btn" role="tab" id="tab-context" aria-selected="false" aria-controls="panel-context" data-panel="context" tabindex="-1">Why It Matters</button>
-            <span class="tab-group-sep" aria-hidden="true"></span>
-            <button class="tab-btn" role="tab" id="tab-challenge" aria-selected="false" aria-controls="challenge" data-panel="challenge" tabindex="-1">Challenge</button>
-          </div>
-          <p class="tab-group-legend">
-            The first three ask <strong>can the key come back?</strong> The next two ask
-            <strong>is it still secret?</strong> The last is <strong>where this is used</strong>.
-          </p>
-        </nav>
+        <p class="tab-group-legend">
+          The first three exhibits ask <strong>can the key come back?</strong> The next two ask
+          <strong>is it still secret?</strong> The sixth is <strong>where this is used</strong>.
+        </p>
 
         <div class="panels">
           <section id="panel-source" class="panel" role="tabpanel" aria-labelledby="tab-source" tabindex="0"></section>
@@ -263,17 +262,37 @@
       </div>
       </main>
 
-      <section id="lecture-reading" class="reading-section" aria-labelledby="lecture-reading-title"></section>
+      <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Noisy Source, Enrol &amp; Reproduce, Measured Reliability, What the Helper Costs, Challenge.</strong> Yevgeniy Dodis, Leonid Reyzin and Adam Smith, “Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data,” Lecture Notes in Computer Science, 2004, pp. 523–540. <a href="https://doi.org/10.1007/978-3-540-24676-3_31" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-24676-3_31</a>. Noisy Source: The introduction and Section 2 separate a noisy source from the metric-space recovery guarantee used by the source model. Enrol &amp; Reproduce: Construction 2 gives the code-offset sketch and Lemma 4.1 composes a secure sketch with extraction. Measured Reliability: The metric-space correctness definition supplies the decoding-radius boundary measured by the reliability sweep. What the Helper Costs: The secure-sketch entropy-loss theorem bounds average min-entropy loss by the binary code redundancy; it does not state this lab’s product-distribution attack rate. Challenge: The code-offset construction and its entropy-loss theorem: the helper may cost up to n − k bits of the source’s min-entropy, so a source with less min-entropy than that may keep no secret at all.</li>
+      <li><strong>Enrol &amp; Reproduce, Challenge.</strong> H. Krawczyk and P. Eronen, “HMAC-based Extract-and-Expand Key Derivation Function (HKDF),” RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. Enrol &amp; Reproduce: Sections 2–3 define the extract-and-expand interface used by the lab’s practical key-derivation step. Challenge: Appendix A gives the HKDF-SHA-256 test vectors that both the page’s and the Python kit’s key derivation are checked against.</li>
+      <li><strong>Enrolling Twice, Why It Matters.</strong> Ran Canetti, Benjamin Fuller, Omer Paneth, Leonid Reyzin and Adam Smith, “Reusable Fuzzy Extractors for Low-Entropy Distributions,” Journal of Cryptology, vol. 34, no. 1, 2021. <a href="https://doi.org/10.1007/s00145-020-09367-8" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-020-09367-8</a>. Enrolling Twice: The security model and constructions explain why repeated helpers require a separate reusable-fuzzy-extractor guarantee. Why It Matters: The low-entropy reusable-helper setting marks the boundary between the one-enrolment exhibit and a reusable construction.</li>
+      <li><strong>Why It Matters.</strong> Hanwen Feng and Qiang Tang, “Computational Robust (Fuzzy) Extractors for CRS-Dependent Sources with Minimal Min-entropy,” Lecture Notes in Computer Science, 2021, pp. 689–717. <a href="https://doi.org/10.1007/978-3-030-90453-1_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-90453-1_24</a>. Why It Matters: The robustness definition treats active helper manipulation, a property the ordinary code-offset construction here does not provide.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/">Syndrome Drain</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kdf-chain/">KDF Chain</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-entropy-collapse/">Entropy Collapse</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-quantum-entropy/">Quantum Entropy</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/">McEliece Gate</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
       <footer class="scripture-footer">
-        <p class="footer-links">
-          Related demos:
-          <a href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/" target="_blank" rel="noopener noreferrer">crypto-lab-syndrome-drain</a> &middot;
-          <a href="https://systemslibrarian.github.io/crypto-lab-kdf-chain/" target="_blank" rel="noopener noreferrer">crypto-lab-kdf-chain</a> &middot;
-          <a href="https://systemslibrarian.github.io/crypto-lab-entropy-collapse/" target="_blank" rel="noopener noreferrer">crypto-lab-entropy-collapse</a> &middot;
-          <a href="https://systemslibrarian.github.io/crypto-lab-quantum-entropy/" target="_blank" rel="noopener noreferrer">crypto-lab-quantum-entropy</a> &middot;
-          <a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-mceliece-gate</a>
-        </p>
         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. &mdash; 1 Corinthians 10:31</p>
       </footer>
     </div>

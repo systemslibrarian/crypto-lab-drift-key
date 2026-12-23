@@ -1,0 +1,22 @@
+[
+  {
+    "id": "syndrome-drain",
+    "title": "Syndrome Drain"
+  },
+  {
+    "id": "kdf-chain",
+    "title": "KDF Chain"
+  },
+  {
+    "id": "entropy-collapse",
+    "title": "Entropy Collapse"
+  },
+  {
+    "id": "quantum-entropy",
+    "title": "Quantum Entropy"
+  },
+  {
+    "id": "mceliece-gate",
+    "title": "McEliece Gate"
+  }
+]

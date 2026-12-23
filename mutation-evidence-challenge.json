@@ -1,101 +1,101 @@
 {
-  "recordedAt": "2026-12-23T15:28:49.267Z",
+  "recordedAt": "2026-12-23T23:43:38.232Z",
   "baselinePassed": true,
-  "baselineArtifactSha256": "881286f024bea0c899815cd6433138744fb7ea2c655b9b45cf4048045f80599e",
+  "baselineArtifactSha256": "38016eda7b722287db174473f0529674879fb279f17b99653bcbc6d3d119fee3",
   "sourceSha256": "b2cd0e012935678d98fef1f011e44b103057b9bb48123fbf8c6265279fcd2783",
   "mutations": [
     {
       "name": "reproduction proof omitted",
       "owner": "requires both exact equality and a key returned by the valid reproduction path",
-      "mutantArtifactSha256": "de6047e02639ddfb9f56cd653086b849071f67882a9274a5b7ea5032cc62b448",
+      "mutantArtifactSha256": "adbaed8ce6098a5355bb8e0adb1476de73bb65e106b8796c1a91d326e5740ddf",
       "killed": true
     },
     {
       "name": "exact key equality omitted",
       "owner": "requires both exact equality and a key returned by the valid reproduction path",
-      "mutantArtifactSha256": "804bf7e397f7914680912349362b3d34a4bfb0c46198968eeb79404d50d52660",
+      "mutantArtifactSha256": "df61c674fa3471d336302490cad775afda505c00e63643f9389b234c693402ae",
       "killed": true
     },
     {
       "name": "all reproduction keys accepted as exact",
       "owner": "requires both exact equality and a key returned by the valid reproduction path",
-      "mutantArtifactSha256": "51d66f867d7bc6f5bdc28306636d8c53c7388fd71aef3daed25d3a93772d721e",
+      "mutantArtifactSha256": "31e1b56550271ef325ba576016bb58efe152674f73baaf1448a694e7c7c73acf",
       "killed": true
     },
     {
       "name": "second recovery guess allowed",
       "owner": "enforces one reproduction call and ends the game on an over-budget query",
-      "mutantArtifactSha256": "c0da787458bbe66f4ee4acb6c40b458723ca6691517a465915f16541fc8cb757",
+      "mutantArtifactSha256": "4c46301ff99b2af01e594e9ca040abaf79c1dc5e3da7cf4aff516625feec9ceb",
       "killed": true
     },
     {
       "name": "thirty-one-byte result accepted",
       "owner": "rejects malformed readings, return types and lengths with the actual cause",
-      "mutantArtifactSha256": "5706183f4dd982be16176681de6bc640d061823aacbcf24a68d646705699a840",
+      "mutantArtifactSha256": "a97dffee686cd88ebb2494f2080ff984a9f6041a9bf1148c78a01b2f95a46adc",
       "killed": true
     },
     {
       "name": "bit value two accepted",
       "owner": "rejects malformed readings, return types and lengths with the actual cause",
-      "mutantArtifactSha256": "2c2eebc969744668a20cbfc443ab640ca268823249fe97cff0dce47615b0ff5a",
+      "mutantArtifactSha256": "d97852d3e9e2ab6ac7e50d3cc58c4a19681a2215bcaf403289f0537cd5c1d1a9",
       "killed": true
     },
     {
       "name": "source model skew changed",
       "owner": "pins the disclosed product model, one-guess budget and independent prediction",
-      "mutantArtifactSha256": "631956252ce544c88aa559729eed7710763ebba55fad890bdb8cde36e905585d",
+      "mutantArtifactSha256": "395383bc2fb9710bedf43c50b7973b13df17fa6bf40ab88a388e1610d4e91253",
       "killed": true
     },
     {
       "name": "short platform word accepted",
       "owner": "rejects invalid platform material before exposing an oracle",
-      "mutantArtifactSha256": "7de40c992f5ece293de8d20df71b87893e1cf795e836a4d418ac5b396ea4e7da",
+      "mutantArtifactSha256": "ad6b21152e7d625f169264430c5dd5797328973a6958e88f66be2e2562683020",
       "killed": true
     },
     {
       "name": "third info call allowed",
       "owner": "allows two info calls and ends the game on the third",
-      "mutantArtifactSha256": "5d40367432f2564f5b4a2302ad3f3204694cf5f291aa85749b5f3ef99f306756",
+      "mutantArtifactSha256": "129c7d2180d4a2a761cc5648004210cf510d476a59828f9038027a7bb10bcf0d",
       "killed": true
     },
     {
       "name": "source word disclosed by info",
       "owner": "info() discloses exactly the public values and nothing secret",
-      "mutantArtifactSha256": "be2aefeed622ae1ddc9d89cc72c7c794f128533a2d304a6614d9d86d0c889817",
+      "mutantArtifactSha256": "cc55be18143ea583196cc95614c6abc224b4ab04cfe092a3d1174054f9736a30",
       "killed": true
     },
     {
       "name": "salt fixed for every game",
       "owner": "draws a fresh codeword and a fresh salt for every game",
-      "mutantArtifactSha256": "e73adf4b6162a2970573e09cd389df179e14d11847bbec2701b51ef5ccb2cfdf",
+      "mutantArtifactSha256": "3514f34e58520b9371ccbed722da76231eb37526d63bd80c2b4022f6324d9db5",
       "killed": true
     },
     {
       "name": "codeword fixed for every game",
       "owner": "draws a fresh codeword and a fresh salt for every game",
-      "mutantArtifactSha256": "edfc3bc285033ed7d88d3d6ea2acf669b347093fb5dd97e1bd1413a26e3bb59a",
+      "mutantArtifactSha256": "96e087b5cc55867b03bab5797d92e99775c9c8868b2f6d335838e9db498663aa",
       "killed": true
     },
     {
       "name": "hidden reading drawn against the lean",
       "owner": "samples each cell of the hidden reading from the disclosed model",
-      "mutantArtifactSha256": "12f17901b4bb7515d029775c83bf040e62a4c5afb1d5ba1740c91da8d223437e",
+      "mutantArtifactSha256": "1324c7e1c1771d5fcd4b41e9c499bbd77232ee4ae68eca27047a7eda339e5dbf",
       "killed": true
     },
     {
       "name": "win reported with the loss title",
       "owner": "explains each result in plain words",
-      "mutantArtifactSha256": "8213b9b03b42ef5d43691f3b2d2948a78544f9b9b496a159e66819daf1b56500",
+      "mutantArtifactSha256": "ada3849605daa3a9c9a088b635c89d97a8f0d7fdb013aa44aa3b275af2743895",
       "killed": true
     },
     {
       "name": "boolean bytes accepted",
       "owner": "refuses every malformed reading and answer with the same message as the Python kit",
-      "mutantArtifactSha256": "7f0a117e545f0485fb0caf3f223a6ec0da4351cab982cff13dd84a638ad7beb9",
+      "mutantArtifactSha256": "ffcea886c05e5a71a7b3502e25da850687ce8d99d502d16ffc4be3f49641d1b2",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "881286f024bea0c899815cd6433138744fb7ea2c655b9b45cf4048045f80599e",
+  "restoredArtifactSha256": "38016eda7b722287db174473f0529674879fb279f17b99653bcbc6d3d119fee3",
   "allKilled": true
 }

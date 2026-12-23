@@ -37,19 +37,41 @@ test.describe('Python recovery Challenge', () => {
     await expect(page.locator('.cl-hero + .challenge-callout a')).toHaveText(
       '🎯 Challenge — write your own attack in Python and measure it →',
     );
-    await expect(page.locator('#lecture-reading')).toBeVisible();
-    await expect(page.locator('main #lecture-reading')).toHaveCount(0);
-    await expect(page.locator('#lecture-reading h2')).toHaveText('Further reading');
-    await expect(page.locator('#lecture-reading li')).toHaveCount(4);
+    await expect(page.locator('#further-reading')).toBeVisible();
+    await expect(page.locator('main #further-reading')).toHaveCount(0);
+    await expect(page.locator('#further-reading h2')).toHaveText('Further reading');
+    await expect(page.locator('#further-reading li')).toHaveCount(4);
+    // The end of the page: Further reading, Related demos, then the verse, all after <main>.
+    await expect(page.locator('main ~ #further-reading ~ nav.related-demos ~ footer.scripture-footer')).toHaveCount(1);
+    await expect(page.locator('nav.related-demos li')).toHaveCount(5);
     expect(pyodideRequests).toEqual([]);
 
+    // The exhibit strip is on screen during the guided tour, with nothing selected, and a cell opens its exhibit.
+    await expect(page.locator('.exhibit-strip')).toBeVisible();
+    await expect(page.locator('.exhibit-strip [aria-selected="true"]')).toHaveCount(0);
+    await page.getByRole('tab', { name: 'Enrolling Twice', exact: true }).click();
+    await expect(page.locator('#mode-explore')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#panel-reuse')).toBeVisible();
+    await expect(page.locator('.exhibit-strip [aria-selected="true"]')).toHaveId('tab-reuse');
+    await page.locator('#mode-guided').click();
+    await expect(page.locator('.exhibit-strip [aria-selected="true"]')).toHaveCount(0);
+
     await page.locator('#mode-explore').click();
-    await expect(page.getByRole('tab').last()).toHaveText('Challenge');
+    // The strip numbers each cell; the number is aria-hidden, so the tab is still named by its title alone.
+    await expect(page.getByRole('tab').last()).toHaveText('07 Challenge');
+    await expect(page.getByRole('tab').last()).toHaveAccessibleName('Challenge');
     await expect(page.locator('.panels > section').last()).toHaveId('challenge');
     await page.locator('#mode-guided').click();
-    await expect(page.locator('#lecture-reading')).toBeVisible();
+    await expect(page.locator('#further-reading')).toBeVisible();
     await page.locator('#mode-explore').click();
-    await expect(page.locator('#lecture-reading')).toBeVisible();
+    await expect(page.locator('#further-reading')).toBeVisible();
+
+    // The address Further reading had before still lands on it, clear of the sticky top bar.
+    await page.goto('./#lecture-reading');
+    await expect(page).toHaveURL(/#further-reading$/);
+    await expect(page.locator('#further-reading')).toBeInViewport();
+    const barBottom = await page.locator('.cl-topbar').evaluate((node) => node.getBoundingClientRect().bottom);
+    expect(await page.locator('#further-reading').evaluate((node) => node.getBoundingClientRect().top)).toBeGreaterThanOrEqual(barBottom);
 
     for (const anchor of ['student-adversary', 'attack-challenge', 'challenge']) {
       await page.goto(`./#${anchor}`);

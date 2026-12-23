@@ -772,8 +772,8 @@ test.describe('the experience', () => {
     expect(await inViewport(page, '#guided-read')).toBe(true);
 
     // Phone: within 1.25 viewports. The fleet-standard hero is ~400px here and
-    // the simulated-source banner is not optional, so this is the budget that
-    // remains once those are paid for.
+    // the exhibit strip follows it, so this is the budget that remains once
+    // those are paid for.
     await page.setViewportSize({ width: 390, height: 844 });
     await bootGuided(page);
     const box = await page.locator('#guided-read').boundingBox();

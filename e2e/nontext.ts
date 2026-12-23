@@ -15,10 +15,10 @@ import type { Page } from '@playwright/test';
  * `.seg` wrapper and the `.cell` squares of every bit grid. But tokens are
  * discarded by overrides, and that is what this oracle exists to measure
  * rather than trust. Four shapes here override or bypass it: `.btn-primary`
- * and the selected `.tab-btn` both repaint their border the SAME colour as
- * their own accent fill, so neither has an edge of its own and each lives or
- * dies by fill-vs-surround; `.seg-btn` declares `border: 0` and leans on its
- * `.seg` wrapper; and `.btn:disabled` drops to `--border`, which is the
+ * repaints its border the SAME colour as its own accent fill, so it has no
+ * edge of its own and lives or dies by fill-vs-surround; `.tab-btn` draws only
+ * a top and a left line and, when selected, an accent underline;
+ * `.seg-btn` declares `border: 0` and leans on its `.seg` wrapper; and `.btn:disabled` drops to `--border`, which is the
  * decorative divider token and would fail — except that WCAG 1.4.11 exempts
  * an inactive component, which this oracle honours through the `disabled`
  * test below. All four are judged as painted, at every driven state, including
@@ -503,17 +503,14 @@ export async function auditNonText(page: Page, within = 'body *'): Promise<NonTe
       // delineated by one side only — elsewhere in this fleet that reported
       // 1.12:1 for a selected tab whose entire boundary was a 3px
       // `border-bottom` underline, the ARIA tab pattern's normal delineator.
-      // This lab's tabs happen to paint all four sides today; the per-side
-      // walk is what keeps that an implementation detail rather than a
-      // load-bearing assumption.
+      // This lab's strip cells paint a top and a left line, plus the accent
+      // underline when selected; the per-side walk judges each on its own.
       //
       // A side also has to be OPAQUE ENOUGH TO PAINT. `border: 1px solid
       // transparent` is a layout spacer, not a delineator — it reserves the
-      // 1px a coloured state will later occupy so nothing shifts. Nothing on
-      // this page uses that idiom today: every `.tab-btn` paints all four
-      // sides in `--control-border` and the selected one repaints them in
-      // `--accent`. The per-side walk is what keeps that an implementation
-      // detail rather than a load-bearing assumption — and it is the fix for
+      // 1px a coloured state will later occupy so nothing shifts. Every
+      // unselected `.tab-btn` uses that idiom on its bottom edge, where the
+      // selected one paints `--accent`. The per-side walk is the fix for
       // the fleet-wide defect where `border-*-width` was read on every side but
       // `borderTopColor` measured alone, which silently measures the WRONG EDGE
       // for any control delineated by one side only.
