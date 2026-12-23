@@ -1,0 +1,24 @@
+{
+  "about": "The Challenge's public cell model, copied from the page's makeDevice(15, 2026, 0.85). The TypeScript test and the kit test both check that their own model gives exactly these numbers, so the page and the kit cannot drift apart. predicted_success is the exact probability that at most 2 cells differ from their lean; a separate Python script that sums over all 2^15 readings gave 0.491939664172595, the same value to 15 digits.",
+  "seed": 2026,
+  "skew": 0.85,
+  "p_max": [
+    0.796269694052171,
+    0.8323252445086837,
+    0.6807611883501522,
+    0.7926349594839848,
+    0.8087353025097399,
+    0.7192426621215418,
+    0.7978150843293406,
+    0.9860627828282305,
+    0.867323419963941,
+    0.8198476525954902,
+    0.836871856788639,
+    0.8797765101422556,
+    0.8978843938093632,
+    0.8076961766229942,
+    0.8412660410744137
+  ],
+  "lean_bits": "001110101001010",
+  "predicted_success": 0.49193966417259494
+}

@@ -9,18 +9,22 @@ import { type BitVec, equal } from '../crypto/bits';
 import { codeById } from '../crypto/bch';
 import { bytesEqual, KEY_BYTES } from '../crypto/kdf';
 import { enroll, reproduce } from '../crypto/sketch';
-import { exactAttackSuccess, log2ChanceLevel } from '../model/stats';
+import { exactAttackSuccess, log2ChanceLevel, minEntropyBits, sketchLossBits } from '../model/stats';
 import { makeDevice, type DeviceModel } from '../model/source';
 
 export const CHALLENGE_CODE_ID = 'bch-15-7';
 export const CHALLENGE_DEVICE_SEED = 2026;
 export const CHALLENGE_SKEW = 0.85;
 export const CHALLENGE_QUERY_BUDGET = 1;
+export const CHALLENGE_PUBLIC_LIMIT = 2;
 
 const code = codeById(CHALLENGE_CODE_ID);
 export const CHALLENGE_MODEL = makeDevice(code.n, CHALLENGE_DEVICE_SEED, CHALLENGE_SKEW);
 export const CHALLENGE_PREDICTED_SUCCESS = exactAttackSuccess(CHALLENGE_MODEL.pMax, code.t);
 export const CHALLENGE_RANDOM_READING_LOG2 = log2ChanceLevel(code.n, code.t);
+/** The source's min-entropy and the most that the helper may cost (n - k), for the worked explanation. */
+export const CHALLENGE_MIN_ENTROPY = minEntropyBits(CHALLENGE_MODEL.pMax);
+export const CHALLENGE_SKETCH_LOSS = sketchLossBits(code.n, code.k);
 
 export interface RecoveryPlatform {
   sourceWord(model: DeviceModel): BitVec;
@@ -40,7 +44,8 @@ function sampleSource(model: DeviceModel): BitVec {
   );
 }
 
-const webPlatform: RecoveryPlatform = {
+/** The page's platform: every game secret comes from crypto.getRandomValues. */
+export const WEB_RECOVERY_PLATFORM: RecoveryPlatform = {
   sourceWord: sampleSource,
   messageBits: randomBits,
   salt: (length) => crypto.getRandomValues(new Uint8Array(length)),
@@ -67,7 +72,7 @@ function reproducedAnswer(log: readonly KitLogEntry[], answer: Uint8Array): bool
  * the checker is this trial's enrollment; all oracle output is public data or
  * the result of applying the ordinary reproduction algorithm to one guess. */
 export async function createRecoveryChallenge(
-  platform: RecoveryPlatform = webPlatform,
+  platform: RecoveryPlatform = WEB_RECOVERY_PLATFORM,
 ): Promise<StudentGame<Uint8Array>> {
   const sourceWord = platform.sourceWord(CHALLENGE_MODEL);
   const message = platform.messageBits(code.k);
@@ -83,7 +88,7 @@ export async function createRecoveryChallenge(
   const enrollment = await enroll(code, sourceWord, message, salt);
   return createBudgetedGame({
     budget: CHALLENGE_QUERY_BUDGET,
-    publicLimit: 2,
+    publicLimit: CHALLENGE_PUBLIC_LIMIT,
     methods: {
       info: {
         counted: false,
@@ -119,12 +124,12 @@ export async function createRecoveryChallenge(
       const won = exact && reproduced;
       return {
         won,
-        title: won ? 'Public-helper key recovered' : 'Candidate key rejected',
+        title: won ? 'Key recovered' : 'Key rejected',
         detail: won
-          ? 'The returned 32 bytes exactly match this trial’s fresh key and came from the authoritative reproduction path for the submitted reading.'
+          ? 'Your 32 bytes are this game’s key, and your reproduce call returned them.'
           : exact
-            ? 'The bytes match, but this program did not obtain them from a valid oracle.reproduce result in this trial.'
-            : 'The returned 32 bytes do not match this trial’s fresh derived key.',
+            ? 'These 32 bytes are this game’s key, but no reproduce call in this game returned them. Only a key from reproduce counts.'
+            : 'These 32 bytes are not this game’s key.',
         record: {
           exact_key_match: exact,
           came_from_reproduction: reproduced,

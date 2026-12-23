@@ -4,5 +4,6 @@
   "salt_hex": "000102030405060708090a0b0c0d0e0f",
   "codeword_bits": "100111101010110",
   "helper_bits": "001010100110011",
-  "key_hex": "0d8ebd187d8d975e925b0d4aa791c57485c0ffa4a13d36d2ad2009426b2e8df1"
+  "key_hex": "0d8ebd187d8d975e925b0d4aa791c57485c0ffa4a13d36d2ad2009426b2e8df1",
+  "checked_with": "Checked independently of the lab's code: the codeword is divisible by g(x) = 1 + x^4 + x^6 + x^7 + x^8 and ends with the message bits, the helper is source XOR codeword, and key_hex equals HKDF-SHA-256 from the Python cryptography package (salt salt_hex, info 'crypto-lab-drift-key v1 | BCH(15, 7), t = 2 | key', input the 15 source bits packed first bit high into 2 bytes)."
 }

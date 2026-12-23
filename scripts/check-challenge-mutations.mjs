@@ -22,6 +22,13 @@ const owners = {
   'bit value two accepted': 'rejects malformed readings, return types and lengths with the actual cause',
   'source model skew changed': 'pins the disclosed product model, one-guess budget and independent prediction',
   'short platform word accepted': 'rejects invalid platform material before exposing an oracle',
+  'third info call allowed': 'allows two info calls and ends the game on the third',
+  'source word disclosed by info': 'info() discloses exactly the public values and nothing secret',
+  'salt fixed for every game': 'draws a fresh codeword and a fresh salt for every game',
+  'codeword fixed for every game': 'draws a fresh codeword and a fresh salt for every game',
+  'hidden reading drawn against the lean': 'samples each cell of the hidden reading from the disclosed model',
+  'win reported with the loss title': 'explains each result in plain words',
+  'boolean bytes accepted': 'refuses every malformed reading and answer with the same message as the Python kit',
 };
 
 const mutations = [
@@ -33,6 +40,13 @@ const mutations = [
   ['bit value two accepted', 'if (reading[index] > 1)', 'if (reading[index] > 2)'],
   ['source model skew changed', 'export const CHALLENGE_SKEW = 0.85;', 'export const CHALLENGE_SKEW = 0.75;'],
   ['short platform word accepted', 'if (sourceWord.length !== code.n ||', 'if (sourceWord.length !== code.n - 1 ||'],
+  ['third info call allowed', 'export const CHALLENGE_PUBLIC_LIMIT = 2;', 'export const CHALLENGE_PUBLIC_LIMIT = 3;'],
+  ['source word disclosed by info', '          guess_budget: CHALLENGE_QUERY_BUDGET,\n', '          guess_budget: CHALLENGE_QUERY_BUDGET,\n          source: sourceWord,\n'],
+  ['salt fixed for every game', 'salt: (length) => crypto.getRandomValues(new Uint8Array(length)),', 'salt: (length) => new Uint8Array(length),'],
+  ['codeword fixed for every game', '  messageBits: randomBits,', '  messageBits: (length) => randomBits(length).fill(0),'],
+  ['hidden reading drawn against the lean', '< probability ? model.lean[index] : model.lean[index] ^ 1', '< probability ? model.lean[index] ^ 1 : model.lean[index]'],
+  ['win reported with the loss title', "title: won ? 'Key recovered' : 'Key rejected',", "title: 'Key rejected',"],
+  ['boolean bytes accepted', "const reading = readBytes(raw, 'oracle.reproduce(reading)', { exact: code.n });", "const reading = readBytes(Array.isArray(raw) ? raw.map(Number) : raw, 'oracle.reproduce(reading)', { exact: code.n });"],
 ];
 
 function run(command, args) {

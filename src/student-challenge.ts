@@ -4,7 +4,11 @@ import { mountStudentWorkspace, type StudentExercise, type StudentWorkspace } fr
 import starter from '../python/starters/recover.py?raw';
 import solution from '../python/solutions/likely_reading.py?raw';
 import {
+  CHALLENGE_MIN_ENTROPY,
+  CHALLENGE_MODEL,
   CHALLENGE_PREDICTED_SUCCESS,
+  CHALLENGE_PUBLIC_LIMIT,
+  CHALLENGE_SKETCH_LOSS,
   createRecoveryChallenge,
 } from './challenge/recovery-challenge';
 import { withReading } from './reading';
@@ -13,42 +17,64 @@ export const PYTHON_STARTER = starter;
 export const PYTHON_LIKELY_READING = solution;
 
 const prediction = `${(100 * CHALLENGE_PREDICTED_SUCCESS).toFixed(2)}%`;
+const lowest = Math.min(...CHALLENGE_MODEL.pMax).toFixed(2);
+const highest = Math.max(...CHALLENGE_MODEL.pMax).toFixed(2);
+const minEntropy = CHALLENGE_MIN_ENTROPY.toFixed(1);
 
-const exercise: StudentExercise<Uint8Array> = {
+/** The two lines of the shared Python quick reference that name other games' oracles and answers.
+ * Text and code alternate: every second part is shown as code. */
+export const QUICK_REFERENCE_CALLS = [
+  'Synchronous functions receive the actual answer: ', 'public = oracle.info()', ' and ', 'attempt = oracle.reproduce(reading)',
+  '. ', 'attempt', ' is a dict with ', 'decoded', ', ', 'key', ', ', 'status', ' and ', 'corrected', '.',
+] as const;
+export const QUICK_REFERENCE_RETURN = [
+  'Return shape: ', 'return attempt["key"]', ', the 32 bytes that reproduce gave you. When ', 'decoded', ' is ', 'False',
+  ', the key is empty; ', 'return bytes(32)', ' instead (it loses, but it is not an error).',
+] as const;
+
+function fillLine(item: Element, parts: readonly string[]): void {
+  item.replaceChildren(...parts.map((part, index) => {
+    if (index % 2 === 0) return document.createTextNode(part);
+    const code = document.createElement('code');
+    code.textContent = part;
+    return code;
+  }));
+}
+
+export const EXERCISE: StudentExercise<Uint8Array> = {
   id: 'drift-key-public-helper-recovery',
-  label: 'Recover the key from public helper data',
+  label: 'Recover the key from public data',
   description:
-    'Choose one reading from the disclosed product distribution, run the ordinary reproduction path, and return its 32-byte candidate key.',
-  inputHint: 'Return exactly 32 bytes: the HKDF-SHA-256 key in its natural byte order.',
+    'Choose one 15-bit reading, send it to oracle.reproduce once, and return the 32-byte key that it gives back.',
+  inputHint: 'Return exactly 32 bytes: the key from oracle.reproduce, unchanged.',
   apiHint:
-    'def recover(oracle) calls info() for public parameters and reproduce(reading) at most once with exactly fifteen 0/1 bytes, then returns exactly 32 key bytes.',
+    `def recover(oracle) -> bytes: call oracle.info() (at most ${CHALLENGE_PUBLIC_LIMIT} times) and oracle.reproduce(reading) (once, with 15 bytes, each 0 or 1), then return 32 bytes.`,
   metric: {
     kind: 'recovery',
     explanation:
-      `Recovery success is the fraction of fresh enrollments whose exact 32-byte key came from the submitted reading. The most-likely reading is predicted independently to win ${prediction}; a random reading succeeds with probability 121/32768 and a blind key guess with probability 2^-256.`,
+      `Success rate is the share of games in which you returned this game’s key, taken from your one reproduce call. For the reading made of every cell’s likely bit, the cell model predicts ${prediction}. A uniformly random reading wins with probability 121/32768, about 0.37%. A key that did not come from reproduce never wins.`,
   },
   card: withReading('challenge', {
     construction:
-      'A fresh fifteen-bit product-distribution reading, BCH(15, 7) code-offset helper, public sixteen-byte salt and HKDF-SHA-256 key',
-    game: 'Use only the public model and helper to recover the exact fresh 32-byte key through one reproduction attempt.',
-    budget: 'Two public info calls and one counted reproduce call. The enrolled reading, random codeword and expected key stay hidden.',
+      `A simulated device with 15 cells. Each cell gives its likely bit (its lean) with a probability between ${lowest} and ${highest}. Enrolment adds a random BCH(15, 7) codeword to the reading and publishes the sum as the helper. The key is HKDF-SHA-256 of the reading, with a public 16-byte salt. The code corrects up to 2 wrong bits.`,
+    game: 'Your program gets the public values from oracle.info(): the helper, the salt, the code and the cell model. It may send one reading to oracle.reproduce. It must return the key of this game’s enrolment.',
+    budget: `oracle.info(): at most ${CHALLENGE_PUBLIC_LIMIT} calls. oracle.reproduce(reading): 1 call. The enrolled reading, the codeword and the key stay hidden.`,
     predict:
-      `The per-cell lean lands within the radius-two decoding ball with probability ${prediction}; a random reading reaches some fixed target ball with probability 121/32768.`,
+      'Which single reading is most likely to be at most 2 bits away from the enrolled reading? Work out how often it is, from the probabilities in info(), before you run. For comparison, a uniformly random reading succeeds with probability 121/32768.',
   }),
   starter: 'async function attack(_oracle) { return new Uint8Array(32); }',
   python: {
     starter,
     apiHint:
-      'def recover(oracle) -> bytes calls info(), may call reproduce(reading) once, and returns exactly 32 bytes.',
+      `def recover(oracle) -> bytes: call oracle.info() (at most ${CHALLENGE_PUBLIC_LIMIT} times) and oracle.reproduce(reading) (once), then return 32 bytes.`,
   },
   worked: {
     source: 'async function attack(_oracle) { return new Uint8Array(32); }',
     pythonSource: solution,
-    title: 'Submit the most-likely reading to the ordinary reproducer',
-    prediction:
-      `The disclosed independent-cell model predicts ${prediction} exact key recovery across fresh enrollments.`,
+    title: 'Send the most likely reading to Reproduce',
+    prediction: `The cell model predicts that this program wins ${prediction} of games.`,
     explanation:
-      'The solution takes each cell’s public lean, submits that one reading, and returns the resulting candidate key. It wins exactly when the fresh enrolled reading is within the BCH radius. The theorem bounds helper-data entropy loss; this measured product-distribution probability is a separate calculation.',
+      `Each cell gives its lean most of the time, so the reading made of all the leans is often close to the enrolled reading. Reproduce adds the helper, corrects up to 2 wrong bits, and returns the enrolled key whenever at most 2 cells differ. That happens in ${prediction} of games. The helper may cost up to n − k = ${CHALLENGE_SKETCH_LOSS} bits of min-entropy, but this source had only about ${minEntropy} bits, so nothing is guaranteed to stay secret. What fixes it is a source with much more min-entropy than n − k: if every cell were 50/50, the same program would win with probability 121/32768. You can also do better than this program: only 128 readings fit the helper, and you can send the most likely of them.`,
   },
   createGame: () => createRecoveryChallenge(),
 };
@@ -57,31 +83,32 @@ export function mountDriftKeyChallenge(panel: HTMLElement): StudentWorkspace {
   panel.classList.add('student-workspace');
   panel.setAttribute('aria-label', 'Challenge');
   return mountStudentWorkspace(panel, {
-    exercises: [exercise],
+    exercises: [EXERCISE],
     kind: 'Recover',
     level: 'Advanced',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
-    goal: 'Recover a fresh 32-byte key from public helper data and a disclosed weak-source model.',
+    goal: 'Recover this game’s 32-byte key from public data only: the helper, the salt and the cell model.',
     intro:
-      'A fuzzy extractor can reproduce a key from a nearby reading, but it cannot manufacture entropy that the source never had. Your program gets the same public helper and source characterization an attacker gets, chooses one reading, and measures how often ordinary reproduction yields the fresh key. This isolates one weak-source toy model; it does not break HKDF or every fuzzy extractor.',
+      'In “What the Helper Costs” you saw an attacker guess the most likely reading. Now you write that attacker in Python. Each cell of this simulated device usually gives the same bit, so a good guess is often close to the enrolled reading, and the device’s own Reproduce step corrects the rest. This shows a weakness of this lab’s toy source only; it does not break HKDF or fuzzy extractors in general.',
     rules:
-      'Every trial samples a fresh fifteen-bit enrollment from the declared independent-cell distribution, a fresh uniform BCH message and a fresh sixteen-byte HKDF salt. info() exposes only public parameters. reproduce(reading) accepts fifteen 0/1 bytes and may be called once. A win requires exact 32-byte key equality and proof that those bytes came from that trial’s valid reproduction result. Invalid calls, malformed returns, exceptions and timeouts fail closed.',
+      `Every game enrols a new 15-bit reading drawn from the public cell model, with a new random BCH codeword and a new 16-byte salt. oracle.info() gives the public values; you may call it at most ${CHALLENGE_PUBLIC_LIMIT} times. oracle.reproduce(reading) runs the device’s Reproduce step on your reading; you may call it once. You win a game when you return exactly this game’s 32-byte key and your reproduce call returned it. A wrong argument, a second reproduce call, a wrong return value, an exception or a timeout stops the run as an error. It never counts as a win.`,
     runtimeHint:
-      'Every trial receives a fresh Python namespace, enrollment, helper and salt. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
+      'Every game starts with a fresh Python namespace and a fresh enrolment. One game may run for at most 4 seconds; after a timeout, Python restarts on the next run.',
     traceHint:
-      'The transcript contains the public model, helper, salt, submitted reading and candidate result. It never exports the enrolled reading, random codeword or expected key.',
+      'These are the oracle calls of the last game: your inputs and the replies. The enrolled reading and the codeword never appear here.',
     languages: ['python'],
     classroom: {
       title: 'A classroom experiment',
       steps: [
-        'Predict which bit value is most likely at every modeled cell.',
-        'Submit that fifteen-bit reading to the ordinary reproduction path once.',
-        `Compare the measured interval with the independently calculated ${prediction} probability.`,
-        'Keep the conclusion separate from reusable-helper security, active helper robustness and physical-device claims.',
+        'Read the cell model from info(): for each cell, its lean and the probability of the lean.',
+        'Predict how often the reading made of all the leans is at most 2 bits away from the enrolled reading.',
+        'Write recover(oracle) so that it sends that reading to oracle.reproduce once and returns the key.',
+        `Run 100 games. Check whether the Wilson interval contains the model’s ${prediction}.`,
+        'Change one thing: send the reading with every lean reversed, and explain the new result.',
       ],
       handIn:
-        'Submit your Python program, prediction, completed run identifier, successes and Wilson interval, plus one sentence explaining why this does not show that HKDF is broken.',
+        'Your Python program, your prediction, the run identifier, the number of wins and the Wilson interval, and one sentence that explains why this does not show that HKDF is broken.',
     },
     defaultTrials: 40,
     maxTrials: 100,
@@ -90,5 +117,13 @@ export function mountDriftKeyChallenge(panel: HTMLElement): StudentWorkspace {
       label: 'Download the Python kit',
     },
     exportFilename: 'drift-key-recovery-experiment.json',
+    onMount: (mounted) => {
+      // The shared quick reference names other games' oracles (encrypt, lr) and answers (m, t).
+      for (const item of mounted.querySelectorAll('#student-python-reference li')) {
+        const text = item.textContent ?? '';
+        if (text.startsWith('Synchronous functions receive the actual answer')) fillLine(item, QUICK_REFERENCE_CALLS);
+        else if (text.startsWith('Return shapes:')) fillLine(item, QUICK_REFERENCE_RETURN);
+      }
+    },
   });
 }

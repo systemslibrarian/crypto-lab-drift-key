@@ -154,7 +154,18 @@ body {
   --student-border-strong: var(--control-border);
   --student-alarm-ink: #ffd9dd;
   --student-ok-ink: #c9f8df;
+  /* The page's own heading font, not the shared default serif. */
+  --student-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* The shared panel draws its own surface; give it the page's card edge and room so that
+     its first lines do not touch the edge of that surface. */
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
+@media (max-width: 640px) {
+  #challenge.student-workspace { padding: 0.75rem; }
+}
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
 @media (max-width: 640px) {
   .cl-hero { flex-direction: column; }
   .cl-hero-why { flex-basis: auto; width: 100%; }

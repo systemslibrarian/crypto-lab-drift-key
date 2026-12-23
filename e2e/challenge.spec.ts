@@ -4,6 +4,9 @@ import { expect, test, type Page } from '@playwright/test';
 const SOLUTION = readFileSync(new URL('../python/solutions/likely_reading.py', import.meta.url), 'utf8');
 const ZERO = 'def recover(oracle) -> bytes:\n    oracle.info()\n    return bytes(32)\n';
 const PREDICTED = 0.49193966417259494;
+// The control: the worked solution with its idea reversed. That reading is within 2 bits of the
+// enrolled reading with probability below 1e-8, so 20 games never win.
+const REVERSED = SOLUTION.replace('bytes(public["lean"])', 'bytes(1 - bit for bit in public["lean"])');
 
 async function enter(page: Page): Promise<void> {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -82,6 +85,19 @@ test.describe('Python recovery Challenge', () => {
     const goodId = await page.locator('#student-state').getAttribute('data-run-id');
     expect(await runBatch(page, ZERO, 20)).toBe(0);
     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(goodId);
+    expect(REVERSED).not.toBe(SOLUTION);
+    expect(await runBatch(page, REVERSED, 20)).toBe(0);
+  });
+
+  test('the quick reference names this game\'s oracle calls and answer', async ({ page }) => {
+    await enter(page);
+    const reference = page.locator('#student-python-reference');
+    await reference.locator('summary').click();
+    await expect(reference).toContainText('attempt = oracle.reproduce(reading)');
+    await expect(reference).toContainText('return attempt["key"]');
+    await expect(reference).not.toContainText('oracle.encrypt');
+    await expect(reference).not.toContainText('return m, t');
+    await expect(reference.locator('li code', { hasText: 'public = oracle.info()' })).toHaveCount(1);
   });
 
   test('edits retire results, no-op events preserve them, reruns are fresh and duplicates are ignored', async ({ page }) => {
@@ -111,6 +127,10 @@ test.describe('Python recovery Challenge', () => {
       ['def recover(oracle) -> bytes:\n    return "not bytes"\n', 'must be a byte array'],
       ['def recover(oracle) -> bytes:\n    info = oracle.info()\n    oracle.reproduce(info["lean"])\n    oracle.reproduce(info["lean"])\n    return bytes(32)\n', 'Over budget'],
       ["def recover(oracle) -> bytes:\n    raise ValueError('student boom')\n", 'student boom'],
+      ['def recover(oracle) -> bytes:\n    oracle.reproduce(bytes(14))\n    return bytes(32)\n', 'Wrong length: oracle.reproduce(reading) must be exactly 15 bytes, but you sent 14.'],
+      ['def recover(oracle) -> bytes:\n    oracle.reproduce(bytes([2]) + bytes(14))\n    return bytes(32)\n', 'oracle.reproduce(reading): byte 0 must be the bit 0 or 1.'],
+      ['def recover(oracle) -> bytes:\n    for _ in range(3):\n        oracle.info()\n    return bytes(32)\n', 'This game allows at most 2 calls to its public helper oracles.'],
+      ['def recover(oracle) -> bytes:\n    return bytes(31)\n', 'Wrong length: recover(oracle) must be exactly 32 bytes (2 blocks), but you sent 31.'],
     ] as const) {
       await page.locator('#student-code').fill(source);
       await page.locator('#student-run').click();

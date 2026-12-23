@@ -87,11 +87,11 @@ export const READING_DATA = {
     challenge: [
       {
         paper: 'fuzzy',
-        why: 'The code-offset construction and its entropy-loss theorem explain why public helper data can coexist with a bound yet still permit recovery when the modeled source is too predictable.',
+        why: 'The code-offset construction and its entropy-loss theorem: the helper may cost up to n − k bits of the source’s min-entropy, so a source with less min-entropy than that may keep no secret at all.',
       },
       {
         paper: 'hkdf',
-        why: 'Appendix A supplies the independent HKDF-SHA-256 vectors already used to pin the browser and Python derivation paths.',
+        why: 'Appendix A gives the HKDF-SHA-256 test vectors that both the page’s and the Python kit’s key derivation are checked against.',
       },
     ],
   },

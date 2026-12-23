@@ -1,0 +1,385 @@
+{
+  "about": "Arguments and answers as they travel from Python to the game (JSON; bytes as {\"__bytes__\": hex}). The page's game and the kit's game must accept or refuse each one with exactly this message. error is null when the value is accepted.",
+  "reproduce": [
+    {
+      "argument": {
+        "__bytes__": "000001010100010001000001000100"
+      },
+      "error": null
+    },
+    {
+      "argument": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "error": null
+    },
+    {
+      "argument": [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "error": null
+    },
+    {
+      "argument": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false
+      ],
+      "error": "oracle.reproduce(reading): byte 0 is not a whole number from 0 to 255."
+    },
+    {
+      "argument": [
+        0,
+        0,
+        1,
+        1.5,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "error": "oracle.reproduce(reading): byte 3 is not a whole number from 0 to 255."
+    },
+    {
+      "argument": [
+        256,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "error": "oracle.reproduce(reading): byte 0 is not a whole number from 0 to 255."
+    },
+    {
+      "argument": [
+        -1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "error": "oracle.reproduce(reading): byte 0 is not a whole number from 0 to 255."
+    },
+    {
+      "argument": [
+        {
+          "__bytes__": "01"
+        },
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "error": "oracle.reproduce(reading): byte 0 is not a whole number from 0 to 255."
+    },
+    {
+      "argument": {
+        "__bytes__": "0000010101000100010000010001"
+      },
+      "error": "Wrong length: oracle.reproduce(reading) must be exactly 15 bytes, but you sent 14."
+    },
+    {
+      "argument": {
+        "__bytes__": "00000101010001000100000100010000"
+      },
+      "error": "Wrong length: oracle.reproduce(reading) must be exactly 15 bytes, but you sent 16."
+    },
+    {
+      "argument": [],
+      "error": "Wrong length: oracle.reproduce(reading) must be exactly 15 bytes, but you sent 0."
+    },
+    {
+      "argument": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "error": "Wrong length: oracle.reproduce(reading) must be exactly 15 bytes, but you sent 14."
+    },
+    {
+      "argument": {
+        "__bytes__": "020001010100010001000001000100"
+      },
+      "error": "oracle.reproduce(reading): byte 0 must be the bit 0 or 1."
+    },
+    {
+      "argument": [
+        0,
+        0,
+        1,
+        255,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "error": "oracle.reproduce(reading): byte 3 must be the bit 0 or 1."
+    },
+    {
+      "argument": "001110101001010",
+      "error": "oracle.reproduce(reading) must be a byte array (Uint8Array or array of numbers 0–255), but it is string."
+    },
+    {
+      "argument": null,
+      "error": "oracle.reproduce(reading) must be a byte array (Uint8Array or array of numbers 0–255), but it is object."
+    },
+    {
+      "argument": 7,
+      "error": "oracle.reproduce(reading) must be a byte array (Uint8Array or array of numbers 0–255), but it is number."
+    },
+    {
+      "argument": true,
+      "error": "oracle.reproduce(reading) must be a byte array (Uint8Array or array of numbers 0–255), but it is boolean."
+    },
+    {
+      "argument": {
+        "reading": {
+          "__bytes__": "000001010100010001000001000100"
+        }
+      },
+      "error": "oracle.reproduce(reading) must be a byte array (Uint8Array or array of numbers 0–255), but it is object."
+    }
+  ],
+  "answer": [
+    {
+      "answer": {
+        "__bytes__": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "error": null
+    },
+    {
+      "answer": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": null
+    },
+    {
+      "answer": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "error": null
+    },
+    {
+      "answer": {
+        "__bytes__": "00000000000000000000000000000000000000000000000000000000000000"
+      },
+      "error": "Wrong length: recover(oracle) must be exactly 32 bytes (2 blocks), but you sent 31."
+    },
+    {
+      "answer": {
+        "__bytes__": "000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "error": "Wrong length: recover(oracle) must be exactly 32 bytes (2 blocks), but you sent 33."
+    },
+    {
+      "answer": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "error": "recover(oracle): byte 0 is not a whole number from 0 to 255."
+    },
+    {
+      "answer": "0000000000000000000000000000000000000000000000000000000000000000",
+      "error": "recover(oracle) must be a byte array (Uint8Array or array of numbers 0–255), but it is string."
+    },
+    {
+      "answer": {
+        "key": {
+          "__bytes__": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "error": "recover(oracle) must be a byte array (Uint8Array or array of numbers 0–255), but it is object."
+    },
+    {
+      "answer": 0,
+      "error": "recover(oracle) must be a byte array (Uint8Array or array of numbers 0–255), but it is number."
+    }
+  ]
+}
