@@ -15,10 +15,26 @@ const EXHIBIT_TABS: Readonly<Record<string, string>> = {
   Challenge: 'tab-challenge',
 };
 const DOIS = [
+  '10.1145/319709.319714',
   '10.1007/978-3-540-24676-3_31',
   '10.17487/RFC5869',
+  '10.1007/978-3-662-48324-4_26',
+  '10.1145/1030083.1030096',
   '10.1007/s00145-020-09367-8',
   '10.1007/978-3-030-90453-1_24',
+  '10.1109/tcad.2014.2370531',
+];
+/** Catalog id and check date of each entry, in the list's order. Juels and
+ * Wattenberg (1999) is not in the Master Catalog, so its entry has no id. */
+const RECORDS = [
+  [undefined, '2026-12-24'],
+  ['EP2003-0235', '2026-12-13'],
+  ['CL18604', '2026-12-13'],
+  ['EP2015-0583', '2026-12-24'],
+  ['EP2004-0358', '2026-12-24'],
+  ['CL1010', '2026-12-13'],
+  ['CL991', '2026-12-13'],
+  ['CL36731', '2026-12-24'],
 ];
 
 /** The generated Further reading block of a file, between its two markers. */
@@ -33,6 +49,7 @@ function generatedBlock(text: string): string {
 describe('Further reading data', () => {
   it('pins the verified DOI list and names only existing exhibits', () => {
     expect(READING_LIST.map((paper) => paper.doi)).toEqual(DOIS);
+    expect(READING_LIST.map((paper) => [paper.catalogId, paper.checkedUtc])).toEqual(RECORDS);
     const used = new Set<string>();
     for (const paper of READING_LIST) {
       let rest = paper.note;

@@ -12,14 +12,17 @@ export interface ReadingRecord {
   readonly label: string;
   readonly citation: string;
   readonly doi: string;
-  readonly catalogId: string;
+  /** Left out when the paper is not in the Master Catalog. */
+  readonly catalogId?: string;
   readonly checkedUtc: string;
   readonly note: string;
 }
 
-/** Relevant sections were read from the Master Catalog copies before these
- * notes were written. DOI metadata was verified with Crossref on 13 December
- * 2026; the RFC Editor record supplies the RFC series fields Crossref omits. */
+/** For the entries checked on 13 December 2026, relevant sections were read from
+ * the Master Catalog copies before their notes were written, and DOI metadata was
+ * verified with Crossref; the RFC Editor record supplies the RFC series fields
+ * Crossref omits. The entries checked on 24 December 2026 were verified against
+ * OpenAlex (docs/doi-verification.json). */
 export const READING_LIST: readonly ReadingRecord[] = readingList;
 
 /** The Challenge card points at two of those sources from inside its own panel: the entries with
@@ -38,7 +41,7 @@ function paperFromList(doi: string): ReadingPaper {
     doi: record.doi,
     cite: record.citation.replace(/\.$/, ''),
     short: SHORT_NAMES[doi],
-    library: record.catalogId,
+    library: record.catalogId ?? doi,
     checkedUtc: record.checkedUtc,
   };
 }

@@ -40,7 +40,7 @@ test.describe('Python recovery Challenge', () => {
     await expect(page.locator('#further-reading')).toBeVisible();
     await expect(page.locator('main #further-reading')).toHaveCount(0);
     await expect(page.locator('#further-reading h2')).toHaveText('Further reading');
-    await expect(page.locator('#further-reading li')).toHaveCount(4);
+    await expect(page.locator('#further-reading li')).toHaveCount(8);
     // The end of the page: Further reading, Related demos, then the verse, all after <main>.
     await expect(page.locator('main ~ #further-reading ~ nav.related-demos ~ footer.scripture-footer')).toHaveCount(1);
     await expect(page.locator('nav.related-demos li')).toHaveCount(5);

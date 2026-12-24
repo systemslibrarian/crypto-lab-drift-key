@@ -1,5 +1,12 @@
 [
   {
+    "label": "Enrol & Reproduce",
+    "citation": "Ari Juels and Martin Wattenberg, “A Fuzzy Commitment Scheme,” Proceedings of the 6th ACM Conference on Computer and Communications Security (CCS ’99), 1999, pp. 28–36.",
+    "doi": "10.1145/319709.319714",
+    "checkedUtc": "2026-12-24",
+    "note": "Enrol & Reproduce: Introduces the fuzzy commitment scheme, which combines an error-correcting code with cryptographic techniques so that a witness close to the original, not identical to it, opens the commitment; the helper h = w XOR c in Enrol & Reproduce is this construction."
+  },
+  {
     "label": "Noisy Source, Enrol & Reproduce, Measured Reliability, What the Helper Costs, Challenge",
     "citation": "Yevgeniy Dodis, Leonid Reyzin and Adam Smith, “Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data,” Lecture Notes in Computer Science, 2004, pp. 523–540.",
     "doi": "10.1007/978-3-540-24676-3_31",
@@ -16,6 +23,22 @@
     "note": "Enrol & Reproduce: Sections 2–3 define the extract-and-expand interface used by the lab’s practical key-derivation step. Challenge: Appendix A gives the HKDF-SHA-256 test vectors that both the page’s and the Python kit’s key derivation are checked against."
   },
   {
+    "label": "What the Helper Costs",
+    "citation": "Roel Maes, Vincent van der Leest, Erik van der Sluis and Frans Willems, “Secure Key Generation from Biased PUFs,” Cryptographic Hardware and Embedded Systems – CHES 2015, Lecture Notes in Computer Science, 2015, pp. 517–534.",
+    "doi": "10.1007/978-3-662-48324-4_26",
+    "catalogId": "EP2015-0583",
+    "checkedUtc": "2026-12-24",
+    "note": "What the Helper Costs: Addresses secure key generation from biased PUFs, the weak-source case in which What the Helper Costs draws the residual m − (n − k) below zero and the Challenge recovers the key from public data alone."
+  },
+  {
+    "label": "Enrolling Twice",
+    "citation": "Xavier Boyen, “Reusable Cryptographic Fuzzy Extractors,” Proceedings of the 11th ACM Conference on Computer and Communications Security (CCS ’04), 2004, pp. 82–91.",
+    "doi": "10.1145/1030083.1030096",
+    "catalogId": "EP2004-0358",
+    "checkedUtc": "2026-12-24",
+    "note": "Enrolling Twice: Shows that several fuzzy-extractor definitions and constructions are not adequate when the same noisy secret is used more than once and proposes security models against chosen perturbation attacks, the repeated-enrolment limitation that Enrolling Twice names but does not demonstrate."
+  },
+  {
     "label": "Enrolling Twice, Why It Matters",
     "citation": "Ran Canetti, Benjamin Fuller, Omer Paneth, Leonid Reyzin and Adam Smith, “Reusable Fuzzy Extractors for Low-Entropy Distributions,” Journal of Cryptology, vol. 34, no. 1, 2021.",
     "doi": "10.1007/s00145-020-09367-8",
@@ -30,5 +53,13 @@
     "catalogId": "CL991",
     "checkedUtc": "2026-12-13",
     "note": "Why It Matters: The robustness definition treats active helper manipulation, a property the ordinary code-offset construction here does not provide."
+  },
+  {
+    "label": "What the Helper Costs",
+    "citation": "Jeroen Delvaux, Dawu Gu, Dries Schellekens and Ingrid Verbauwhede, “Helper Data Algorithms for PUF-Based Key Generation: Overview and Analysis,” IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol. 34, no. 6, 2015, pp. 889–902.",
+    "doi": "10.1109/tcad.2014.2370531",
+    "catalogId": "CL36731",
+    "checkedUtc": "2026-12-24",
+    "note": "What the Helper Costs: A literature overview of helper data algorithms for PUF key generation that also analyses threats from helper data leakage and manipulation: the leakage What the Helper Costs measures and the manipulation this page leaves outside its model."
   }
 ]

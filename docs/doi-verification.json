@@ -1,7 +1,20 @@
 {
-  "checkedUtc": "2026-12-13",
-  "scope": "One record for every DOI in src/reading.json, carried over from the notes this repository already kept in src/reading.ts and README.md: the relevant sections were read from the Master Catalog copies before the notes were written, and DOI metadata was verified with Crossref on 13 December 2026; the RFC Editor record supplied the RFC series fields Crossref omits. Nothing was looked up again when this file was made.",
+  "checkedUtc": "2026-12-24",
+  "scope": "One record for every DOI in src/reading.json, carried over from the notes this repository already kept in src/reading.ts and README.md: the relevant sections were read from the Master Catalog copies before the notes were written, and DOI metadata was verified with Crossref on 13 December 2026; the RFC Editor record supplied the RFC series fields Crossref omits. Nothing was looked up again when this file was made. The four records checked on 24 December 2026 were verified against OpenAlex, the source each record’s metadataSource names.",
   "records": [
+    {
+      "doi": "10.1145/319709.319714",
+      "title": "A fuzzy commitment scheme",
+      "authors": [
+        "Ari Juels",
+        "Martin P. Wattenberg"
+      ],
+      "year": 1999,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 28–36",
+      "citation": "Ari Juels and Martin Wattenberg, “A Fuzzy Commitment Scheme,” Proceedings of the 6th ACM Conference on Computer and Communications Security (CCS ’99), 1999, pp. 28–36.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/319709.319714"
+    },
     {
       "doi": "10.1007/978-3-540-24676-3_31",
       "title": "Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data",
@@ -29,6 +42,35 @@
       "catalogId": "CL18604",
       "citation": "H. Krawczyk and P. Eronen, “HMAC-based Extract-and-Expand Key Derivation Function (HKDF),” RFC 5869, 2010.",
       "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1007/978-3-662-48324-4_26",
+      "title": "Secure Key Generation from Biased PUFs",
+      "authors": [
+        "Roel Maes",
+        "Vincent van der Leest",
+        "Erik van der Sluis",
+        "F.M.J. Willems"
+      ],
+      "year": 2015,
+      "venue": "Cryptographic Hardware and Embedded Systems -- CHES 2015 (Lecture Notes in Computer Science), pp. 517–534",
+      "catalogId": "EP2015-0583",
+      "citation": "Roel Maes, Vincent van der Leest, Erik van der Sluis and Frans Willems, “Secure Key Generation from Biased PUFs,” Cryptographic Hardware and Embedded Systems – CHES 2015, Lecture Notes in Computer Science, 2015, pp. 517–534.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-48324-4_26"
+    },
+    {
+      "doi": "10.1145/1030083.1030096",
+      "title": "Reusable cryptographic fuzzy extractors",
+      "authors": [
+        "Xavier Boyen"
+      ],
+      "year": 2004,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 82–91",
+      "catalogId": "EP2004-0358",
+      "citation": "Xavier Boyen, “Reusable Cryptographic Fuzzy Extractors,” Proceedings of the 11th ACM Conference on Computer and Communications Security (CCS ’04), 2004, pp. 82–91.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1030083.1030096"
     },
     {
       "doi": "10.1007/s00145-020-09367-8",
@@ -59,6 +101,22 @@
       "catalogId": "CL991",
       "citation": "Hanwen Feng and Qiang Tang, “Computational Robust (Fuzzy) Extractors for CRS-Dependent Sources with Minimal Min-entropy,” Lecture Notes in Computer Science, 2021, pp. 689–717.",
       "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1109/tcad.2014.2370531",
+      "title": "Helper Data Algorithms for PUF-Based Key Generation: Overview and Analysis",
+      "authors": [
+        "Jeroen Delvaux",
+        "Dawu Gu",
+        "Dries Schellekens",
+        "Ingrid M.R. Verbauwhede"
+      ],
+      "year": 2015,
+      "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol. 34, no. 6, pp. 889–902",
+      "catalogId": "CL36731",
+      "citation": "Jeroen Delvaux, Dawu Gu, Dries Schellekens and Ingrid Verbauwhede, “Helper Data Algorithms for PUF-Based Key Generation: Overview and Analysis,” IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol. 34, no. 6, 2015, pp. 889–902.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tcad.2014.2370531"
     }
   ]
 }
