@@ -136,14 +136,15 @@ body {
   background: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 .cl-hero-why-label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); }
-.cl-hero-why-text { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.5; }
+/* Under #app because `#app p` would otherwise win and take the gap below the label. */
+#app .cl-hero-why-text { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.5; }
 .challenge-callout {
   margin: 0;
   border: 1px solid color-mix(in srgb, var(--accent) 58%, var(--border));
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--accent) 8%, var(--surface));
 }
-.challenge-callout a { display: block; padding: 0 0.65rem; font-weight: 700; text-decoration: none; }
+.challenge-callout a { display: block; padding: 0.5rem 0.65rem; font-weight: 700; text-decoration: none; }
 .challenge-callout a:hover { text-decoration: underline; }
 .challenge-loading { color: var(--text-muted); }
 #challenge.student-workspace {
@@ -250,7 +251,7 @@ body {
 @media (max-width: 760px) {
   /* Three columns: two rows of three, and the Challenge across the last row. The strip is tighter
      here because the tour's first button must stay within 1.25 phone screens (e2e/claims.spec.ts). */
-  .exhibit-strip { margin: 0.5rem 0; }
+  .exhibit-strip { margin: 0.75rem 0; }
   .exhibit-strip[role='tablist'] { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .exhibit-strip-item { min-height: 2.75rem; padding: 0.25rem 0.5rem; font-size: 0.78rem; line-height: 1.2; }
   .exhibit-strip-num { margin-bottom: 0.1rem; line-height: 1.1; }
@@ -796,7 +797,8 @@ summary:focus-visible,
 
   .cl-hero { margin-bottom: 1rem; }
   .cl-hero-desc { font-size: 0.95rem; }
-  #app .cl-hero-why-text { margin-bottom: 0; }
+  /* The hero's own gap already separates the intro from the box below it. */
+  #app .cl-hero-desc { margin-bottom: 0; }
 
   /* The rail already says which step this is, so the sentence that repeats it
      goes to assistive technology only rather than taking a line of the phone's
